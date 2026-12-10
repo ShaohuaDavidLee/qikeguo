@@ -2,11 +2,13 @@ const ideaForm = document.querySelector('#idea-form');
 const reflectionForm = document.querySelector('#reflection-form');
 const result = document.querySelector('#result');
 const idea = document.querySelector('#idea');
-const reward = document.querySelector('#reward');
 const routine = document.querySelector('#routine');
+const reward = document.querySelector('#reward');
+const influence = document.querySelector('#influence');
 const experience = document.querySelector('#experience');
 const prompt = document.querySelector('#prompt');
 const copyStatus = document.querySelector('#copy-status');
+const reflectionFields = [routine, reward, influence, experience];
 
 function showStep(step, focusTarget) {
   for (const panel of [ideaForm, reflectionForm, result]) {
@@ -24,7 +26,7 @@ function filled(fields) {
   return false;
 }
 
-for (const field of [idea, reward, routine, experience]) {
+for (const field of [idea, ...reflectionFields]) {
   field.addEventListener('input', () => field.setCustomValidity(''));
 }
 
@@ -37,7 +39,7 @@ ideaForm.addEventListener('submit', event => {
   const nextIdea = idea.value.trim();
   if (reviewedIdea && nextIdea !== reviewedIdea) {
     reflectionForm.reset();
-    for (const field of [reward, routine, experience]) field.setCustomValidity('');
+    for (const field of reflectionFields) field.setCustomValidity('');
   }
   reviewedIdea = nextIdea;
   document.querySelector('#current-idea').textContent = reviewedIdea;
@@ -46,20 +48,21 @@ ideaForm.addEventListener('submit', event => {
 
 reflectionForm.addEventListener('submit', event => {
   event.preventDefault();
-  if (!filled([reward, routine, experience])) return;
+  if (!filled(reflectionFields)) return;
 
   const answers = {
     方向: reviewedIdea,
+    我见过的日常与想绕开的工作: routine.value.trim(),
     半年没有回报时我仍愿做的事: reward.value.trim(),
-    我想象的日常与想绕开的工作: routine.value.trim(),
-    我亲手做过的事: experience.value.trim(),
+    我对成功的想象来自哪里: influence.value.trim(),
+    我亲手小试的经历: experience.value.trim(),
   };
 
   prompt.value = [
-    '请用祁克果 Skill 的立志审计帮我做一次具体的取舍。以下是我的方向和自述，请把它们当作我提供的材料。',
+    '请用祁克果 Skill 的野心审计帮我做一次取舍。以下是我的方向和四问自述，请把它们当作我提供的材料。',
     JSON.stringify(answers, null, 2),
-    '先用一句话指出最值得先试的一件事。多个方向只留一个优先项，说明其余先暂停什么。根据我实际做过的事说明理由，讲清我想要的结果和愿意承担的日常哪里一致、哪里冲突。区别没练过的紧张、可以简化的外围工作和做过仍回避的核心工作。把我明确说出的收入、时间等约束计入判断。若有足以改变判断的证据缺口，只追问一个具体问题，等我回答。',
-    '信息够时，给我一个七天内亲手做完的最小实验，写清何时做、做到哪儿收手、什么信号意味着继续或暂停。聚焦我是否愿意再做一次，以及具体在哪一步抗拒。请用中文直接作答。',
+    '先判断眼下的卡点是缺分发或转化证据、某个流程在耗力，还是我不愿长期承担这个方向的核心工作。说清半年后一个普通周五下午实际要做什么。把我羡慕的回报与支撑它的日常对照，区分亲历和推测，也区分新手紧张、可委托的外围杂务和做过仍想回避的核心工作。将我说清的收入和时间约束计入判断。若还缺足以改变取舍的一条事实，只追问那个问题并等我回答。',
+    '信息够时，给一个优先方向或待验证的假设，说明余下方向暂缓什么，用一两件实际做过的事解释理由。设计一个三十日微实验，七天内完成第一次核心动作，明确何时、做几次、多久、做到哪儿收手，后面只少量重复。每次回顾哪个动作让人有劲、哪个想绕开、下个周五愿不愿再做一次。给出继续、调整或暂停的信号。请用中文直说，避免打分或奉承。',
   ].join('\n\n');
 
   copyStatus.textContent = '';

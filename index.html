@@ -3,89 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5eddd">
-  <meta name="description" content="祁克果 Skill。用三个问题判断一件事值不值得长期做，再用一次亲手实践验证。">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="祁克果 Skill。用野心审计的四个问题辨认一件事值不值得长期做，再用三十日微实验验证。">
   <title>祁克果 Skill · 清心志于一事</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&amp;family=Inter:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;700;900&amp;display=swap">
   <link rel="stylesheet" href="./style.css">
   <script src="./audit.js" defer></script>
 </head>
 <body>
-  <header class="masthead shell">
-    <a class="brand" href="./" aria-label="祁克果 Skill 首页">
-      <span class="brand-mark" aria-hidden="true">祁</span>
-      <span>祁克果 <span class="brand-skill" lang="en">Skill</span></span>
-    </a>
-    <a class="top-link" href="https://github.com/ShaohuaDavidLee/qikeguo#在-agent-中使用">安装 Skill <span aria-hidden="true">↗</span></a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./" aria-label="祁克果 Skill 首页">祁克果 <em lang="en">Skill</em></a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#method">审计方法</a>
+        <a class="button button-small top-link" href="https://github.com/ShaohuaDavidLee/qikeguo#在-agent-中使用">安装 Skill <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
-  <main class="spread shell">
-    <section class="desk" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="kicker" lang="en">Søren Kierkegaard</p>
-        <h1 id="title">清心志于一事</h1>
-        <div class="ornament" aria-hidden="true"><span>◆</span></div>
-        <p class="lead">如果半年没有掌声，<br>你还愿意一遍遍做这件事吗？</p>
-      </div>
+  <main>
+    <div class="spread wrap">
+      <section class="desk" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="kicker"><span lang="en">Ambition Audit</span> · 野心审计</p>
+          <h1 id="title">清心志于<em>一事</em>。</h1>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="lead">如果半年没有掌声，你还愿意一遍遍做这件事吗？</p>
+          <p class="intro">开新项目、换方向，或在几个想法间摇摆时，用四问看清你愿意长期做什么，再用一个小实验验证。</p>
+        </div>
 
-      <div class="exercise">
-        <form id="idea-form" autocomplete="off">
-          <label for="idea">你正在犹豫做什么？</label>
-          <textarea id="idea" rows="2" maxlength="400" required placeholder="例如，我想做一档访谈播客，但也想做一个创作者工具箱。"></textarea>
-          <button class="primary" type="submit">开始审视 <span aria-hidden="true">→</span></button>
-        </form>
+        <div class="exercise">
+          <form id="idea-form" autocomplete="off">
+            <label for="idea">你正在犹豫做什么？</label>
+            <textarea id="idea" rows="2" maxlength="400" required placeholder="例如，我想做一档访谈播客，但也想做一个创作者工具箱。"></textarea>
+            <button class="button primary" type="submit">开始审视 <span aria-hidden="true">→</span></button>
+          </form>
 
-        <form id="reflection-form" autocomplete="off" hidden>
-          <h2 id="reflection-title" tabindex="-1">试着回答这三问</h2>
-          <p class="current-idea" id="current-idea"></p>
-          <div class="question">
-            <label for="reward">半年没有收入、掌声或增长，你还愿意做哪一部分？</label>
-            <textarea id="reward" rows="2" maxlength="600" required></textarea>
-          </div>
-          <div class="question">
-            <label for="routine">半年后一个普通的周五下午，你会在忙什么？哪件关键工作最想绕开？</label>
-            <textarea id="routine" rows="2" maxlength="600" required></textarea>
-          </div>
-          <div class="question">
-            <label for="experience">上次亲手做类似的事，什么让你想再来一次？</label>
-            <textarea id="experience" rows="2" maxlength="600" required placeholder="还没试过，也可以直接写。"></textarea>
-          </div>
-          <div class="actions">
-            <button class="primary" type="submit">生成审视提示词 <span aria-hidden="true">→</span></button>
-            <button class="text-button" type="button" id="edit-idea">改方向</button>
-          </div>
-        </form>
+          <form id="reflection-form" autocomplete="off" hidden>
+            <h2 id="reflection-title" tabindex="-1">回答这<em>四问</em></h2>
+            <p class="current-idea" id="current-idea"></p>
+            <ol class="questions">
+              <li class="question">
+                <span class="roman" aria-hidden="true">i</span>
+                <div>
+                  <label for="routine">你见过这件事真实的日常吗？</label>
+                  <p id="routine-hint">到了普通的周五下午，你会在忙什么？哪件关键工作最想绕开？</p>
+                  <textarea id="routine" rows="2" maxlength="600" aria-describedby="routine-hint" required></textarea>
+                </div>
+              </li>
+              <li class="question">
+                <span class="roman" aria-hidden="true">ii</span>
+                <div>
+                  <label for="reward">如果想要的结果迟迟不来呢？</label>
+                  <p id="reward-hint">半年没有收入、掌声或增长，你仍愿意反复做哪一部分？</p>
+                  <textarea id="reward" rows="2" maxlength="600" aria-describedby="reward-hint" required></textarea>
+                </div>
+              </li>
+              <li class="question">
+                <span class="roman" aria-hidden="true">iii</span>
+                <div>
+                  <label for="influence">你在追谁的成功？</label>
+                  <p id="influence-hint">是某个人、某个圈子，还是你亲自定下的标准？你向往其中的什么？</p>
+                  <textarea id="influence" rows="2" maxlength="600" aria-describedby="influence-hint" required></textarea>
+                </div>
+              </li>
+              <li class="question">
+                <span class="roman" aria-hidden="true">iv</span>
+                <div>
+                  <label for="experience">你亲手小试过吗？</label>
+                  <p id="experience-hint">你做了哪一步？做完还想再来一次吗？还没试过也可以如实写。</p>
+                  <textarea id="experience" rows="2" maxlength="600" aria-describedby="experience-hint" required></textarea>
+                </div>
+              </li>
+            </ol>
+            <div class="actions">
+              <button class="button primary" type="submit">生成审视提示词 <span aria-hidden="true">→</span></button>
+              <button class="text-button" type="button" id="edit-idea">改方向</button>
+            </div>
+          </form>
 
-        <section id="result" hidden aria-labelledby="result-title">
-          <h2 id="result-title" tabindex="-1">用你的答案请 AI 帮你做取舍</h2>
-          <label class="result-label" for="prompt">将提示词粘贴到常用的 AI 对话里，得到一个取舍建议和一个七天内能做的实验。</label>
-          <textarea id="prompt" rows="6" readonly></textarea>
-          <div class="actions">
-            <button class="primary" type="button" id="copy">复制提示词</button>
-            <button class="text-button" type="button" id="edit-answers">修改回答</button>
-          </div>
-          <p id="copy-status" class="status" role="status"></p>
-        </section>
+          <section id="result" hidden aria-labelledby="result-title">
+            <h2 id="result-title" tabindex="-1">请 AI 帮你做一次<em>取舍</em></h2>
+            <label class="result-label" for="prompt">把提示词粘贴到常用的 AI 对话，得到一个取舍和一项三十日微实验。</label>
+            <textarea id="prompt" rows="6" readonly></textarea>
+            <div class="actions">
+              <button class="button primary" type="button" id="copy">复制提示词</button>
+              <button class="text-button" type="button" id="edit-answers">修改回答</button>
+            </div>
+            <p id="copy-status" class="status" role="status"></p>
+          </section>
 
-        <noscript>这个练习需要 JavaScript。你也可以直接使用 <a href="./SKILL.md">Skill 文件</a>。</noscript>
-        <p class="privacy">答案留在此页面，复制后由你决定交给谁。</p>
-      </div>
-    </section>
+          <noscript>这个练习需要 JavaScript。你也可以直接使用 <a href="./SKILL.md">Skill 文件</a>。</noscript>
+          <p class="privacy">答案留在此页面，复制后由你决定交给谁。</p>
+        </div>
+      </section>
 
-    <figure class="portrait">
-      <div class="frame">
+      <figure class="portrait">
         <img src="./assets/kierkegaard.webp" width="1120" height="1400"
-          alt="文艺复兴油画风格的祁克果坐在窗旁，手持羽毛笔，面向窗外沉思。">
+          alt="祁克果坐在窗旁，手持羽毛笔沉思的想象肖像。">
+        <figcaption class="caption" lang="en">Søren Kierkegaard · 1813–1855</figcaption>
+      </figure>
+    </div>
+
+    <section id="method" class="method wrap" aria-labelledby="method-title">
+      <div class="method-intro">
+        <p class="kicker"><span lang="en">Method</span> · 审计方法</p>
+        <h2 id="method-title">先试一个<em>普通的周五</em>。</h2>
+        <p>以访谈播客为例。你想做的事，要在准备、邀约、试录这些日常里才能看清。</p>
       </div>
-      <figcaption>
-        <span lang="en">Purity of Heart Is to Will One Thing</span>
-        <a href="https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits" aria-label="查阅作品出处，普林斯顿大学出版社">1847 <span aria-hidden="true">↗</span></a>
-      </figcaption>
-    </figure>
+      <ol class="method-list">
+        <li>
+          <span class="roman" aria-hidden="true">i</span>
+          <div>
+            <h3>把愿景换成具体的工作</h3>
+            <p>把「做一档好播客」换成读嘉宾作品、约时间、写问题和录完后的剪辑。</p>
+          </div>
+        </li>
+        <li>
+          <span class="roman" aria-hidden="true">ii</span>
+          <div>
+            <h3>看自己愿意重复什么</h3>
+            <p>想想你羡慕的主持人。即使没人听，你会不会还想读完嘉宾的书，把一个问题追到底？</p>
+          </div>
+        </li>
+        <li>
+          <span class="roman" aria-hidden="true">iii</span>
+          <div>
+            <h3>带走一个取舍和一次小试</h3>
+            <p>这周约一位熟人试录 45 分钟。若做完仍想再聊，把接下来的几周留给访谈，再决定是否定期做。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </main>
 
-  <footer class="footer shell">
-    <a href="https://caojuege.com/">草诀歌 AI Labs</a>
-    <a href="https://github.com/ShaohuaDavidLee/qikeguo">GitHub <span aria-hidden="true">↗</span></a>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="footer-mark" href="https://caojuege.com/">草诀歌 <em lang="en">AI Labs</em></a>
+      <div class="footer-links">
+        <a href="https://justinwelsh.me/guides/ambition-audit">野心审计出处</a>
+        <a href="https://github.com/ShaohuaDavidLee/qikeguo">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="work-title" lang="en" href="https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits">Purity of Heart Is to Will One Thing</a>
+    </div>
   </footer>
 </body>
 </html>
