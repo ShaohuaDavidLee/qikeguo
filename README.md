@@ -1,17 +1,53 @@
-# 祁克果 Skill
+# 祁克果 Skill · 清心志于一事
 
-**清心志于一事。** 想开新项目、转创作方向，或在几个方向之间难以取舍时，先弄清自己愿意一周又一周做什么。
+> “心怀二意的人，在他一切所行的路上都没有定见。” ——《雅各书》1:8  
+> “呼召之地，是你内心深处的喜乐与世界深切的饥渴相遇之处。” —— 弗雷德里克·布赫纳
 
-底层是 Justin Welsh 的野心审计。四问分别检验真实日常、没有结果时仍愿做的事、成功想象的来源、亲手小试的经验。根据答案做取舍，再用三十日微实验验证。第一个动作在七天内完成。 [Ambition Audit](https://justinwelsh.me/guides/ambition-audit)
+**祁克果 Skill（`qikeguo`）** 是一套面向造物者、独立创作者与一人公司的 **「禀赋与呼召校准」** 工具与开源 Agent Skill。
 
-## 网页
+在 Justin Welsh [Ambition Audit（野心审计）](https://justinwelsh.me/guides/ambition-audit)“剥离结果滤镜、审视周五下午日常”的基础上，我们将底座升级为 **「禀赋 · 邻舍 · 委身」三环五问**：既防被流量、收入与畅销书公式迷惑，也防把“无人受益的自嗨造玩具”误判为使命，或在一遇窄门阵痛时反复换赛道漂流。
 
-打开 `index.html`，写下方向、回答四问，再把生成的提示词粘贴到常用的 AI 对话。网页在浏览器内生成文本。
+---
 
-## 在 Agent 中使用
+## 核心原则
 
-在项目或客户端的技能目录中创建 `qikeguo` 文件夹，将 [SKILL.md](./SKILL.md) 放入其中。Codex 项目可使用 `.agents/skills/qikeguo/SKILL.md`。调用 `$qikeguo` 并写下你正在犹豫的方向。
+- **一次只校准一个方向**：避免两个备胎并排比较时“矮子里拔将军”；每个方向先独立面对三环，都过了关再排先后。
+- **三环缺一不可**：
+  1. **禀赋（Gift）**：调用的是过去十年反复被验证的自然本钱，而非拿短板硬拼；
+  2. **邻舍（Neighbour）**：说得出具体受益人的名字与处境，分清“业余爱好”与“服务他人的事业”，签清管家营收账本；
+  3. **委身（Commitment）**：分清该砍掉的“虚荣内耗”与该迎上去练的“窄门基本功”（如露脸表达、体面开口收费、克制两周开一个新工具坑）。
+- **三十日小事忠心**：不打虚荣匹配分，不画宏大平台蓝图，只交付诚实的暗礁预警、两条硬忌口与七天内落地的第一步动作。
 
-> 我想做一档访谈播客，也想做一个创作者工具箱。这两件事，我更愿意每周做哪一件？
+---
 
-名称取意于祁克果的《清心志于一事》。 [Princeton University Press](https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits)
+## 两种使用方式
+
+### 1. 网页端直接使用
+
+打开 `index.html`，写下**一个**你正在考虑的方向：
+- 可一键**直接复制两轮问诊词**，粘贴到 Claude、ChatGPT、Gemini、Kimi 等常用 AI 对话，按一问一答完成两轮校准；
+- 也可点击**在页内写五问自述**，在安静的纸面清单中亲手写完五道回答，生成带自述材料的深诊提示词（所有文字仅留在本地浏览器）。
+
+### 2. 在本地 Agent 中安装使用
+
+适用于 `Claude Code`、`Codex`、`Antigravity` 等支持 `SKILL.md` 的本地 Agent（优势在于能**先阅旧案、不装失忆**，自动结合工作区已有项目记录与停摆复盘切脉）：
+
+```bash
+# 克隆至全局或项目技能目录
+git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo
+# 或放入当前项目的 .agents/skills/qikeguo / ~/.claude/skills/qikeguo
+```
+
+调用示例：
+
+> 用祁克果 Skill 帮我单独校准一个方向：我想做一档关注产品底层动机与审美的视频对谈播客。
+
+---
+
+## 目录结构
+
+- [SKILL.md](./SKILL.md)：Agent 主指令（两轮校准工作流与输出规范）
+- [references/vocation-framework.md](./references/vocation-framework.md)：三环依据、四大使命暗礁与去噪辨析实务
+- [index.html](./index.html) / [style.css](./style.css) / [audit.js](./audit.js)：草诀歌「文艺复兴风格」静态着陆页与本地交互脚本
+
+名称取意于索伦·祁克果（Søren Kierkegaard）1847 年讲章《清心志于一事》（*Purity of Heart Is to Will One Thing*）及 1835 年吉勒莱厄日记。由 [草诀歌 AI Labs](https://www.caojuege.com/) 出品并开源。
