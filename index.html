@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;700;900&amp;display=swap">
   <link rel="stylesheet" href="./style.css">
+  <script src="./prompts.js" defer></script>
   <script src="./audit.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
       <a class="brand" href="./" aria-label="祁克果 Skill 首页">祁克果 <em lang="en">Skill</em></a>
       <nav class="top-nav" aria-label="页面导航">
         <a href="#origin">三环与四礁</a>
-        <a href="#questions">五问</a>
+        <a href="#questions">五问与样例</a>
         <a href="#method">辨析与安装</a>
         <a class="button button-small top-link" href="#method">安装 Skill <span class="arr" aria-hidden="true">→</span></a>
       </nav>
@@ -42,33 +43,35 @@
         <div class="exercise rise d3">
           <form id="idea-form" autocomplete="off" novalidate>
             <div class="field">
-              <label for="idea">你想校准的唯一方向</label>
-              <span id="idea-hint" class="field-hint">一次只校准一个方向，避免两个备胎并排比时“矮子里拔将军”；都过了关，再排先后。</span>
+              <label for="idea">写下一个你想校准的方向</label>
+              <span id="idea-hint" class="field-hint">把提示词粘贴到常用 AI，它会一次问一题。答完五问，得到一页《呼召校准书》。</span>
               <textarea id="idea" rows="2" maxlength="400" required
-                aria-describedby="idea-hint" data-error="idea-error"
-                placeholder="例如：做一档穿过产品表层、聊造物者底层动机与审美的视频对谈播客"></textarea>
-              <div id="idea-error" class="error-msg">请先写下一个你想校准的具体方向。</div>
+                aria-describedby="idea-hint"
+                placeholder="例如：做一档访谈播客，聊创作者为什么做这件作品。"></textarea>
+              <div id="idea-error" class="error-msg" role="alert" hidden>请先写下一个你想校准的具体方向。</div>
+            </div>
+            <div id="sheet" hidden>
+              <div class="step-head">
+                <span id="progress"></span>
+                <button type="button" class="text-button" id="close-sheet">改由 AI 提问</button>
+              </div>
+              <div id="steps"></div>
+              <p id="answer-error" class="error-msg" role="alert" hidden>请选择一项，或写一句自己的回答。</p>
             </div>
             <div class="actions">
-              <button class="button" type="button" id="quick-copy">复制两轮问诊词 <span class="arr" aria-hidden="true">→</span></button>
-              <button class="button button-ghost" type="submit" id="open-sheet">在页内写五问自述</button>
+              <button class="button button-ghost" type="button" id="previous" hidden>上一问</button>
+              <button class="button" type="submit" id="primary">复制提示词</button>
+              <button class="text-button" type="button" id="open-sheet" aria-controls="sheet" aria-expanded="false">先在本页答五问</button>
             </div>
           </form>
-
-          <section id="quick-result" class="prompt-drawer" hidden aria-labelledby="quick-result-title">
-            <div class="drawer-head">
-              <strong id="quick-result-title">两轮校准问诊词（粘给常用 AI 即可开诊）</strong>
-              <span id="quick-status" class="status zh" role="status"></span>
-            </div>
-            <textarea id="quick-prompt" class="prompt-output" rows="6" readonly aria-label="两轮校准问诊词"></textarea>
-            <div class="actions">
-              <button class="button button-small" type="button" id="re-copy-quick">再次复制</button>
-              <button class="text-button" type="button" id="close-quick">收起预览</button>
-            </div>
-          </section>
+          <p id="copy-status" class="status" role="status"></p>
+          <details id="preview" hidden>
+            <summary>查看提示词</summary>
+            <textarea id="prompt" class="prompt-output" rows="6" readonly aria-label="提示词全文"></textarea>
+          </details>
 
           <noscript>此页面的提示词生成需要 JavaScript，你也可以直接阅读并使用 <a href="./SKILL.md">SKILL.md</a>。</noscript>
-          <p class="privacy">文字仅留在你的浏览器本地，复制后由你决定交给谁。</p>
+          <p class="privacy">本页不上传你的回答。<a href="#report-example">看报告样例</a></p>
         </div>
       </section>
 
@@ -172,116 +175,41 @@
       <div class="wrap">
         <div class="sechead">
           <div class="sechead-lead">
-            <p class="kicker"><span lang="en">II · Five Questions</span> · 禀赋与呼召五问</p>
-            <h2 id="questions-title" tabindex="-1">五个问题，<em>亲手</em>写下回答。</h2>
-            <p>只在脑子里过一遍，价值只剩一成。用大白话作答，说得出真实人名与具体处境，就别写空泛形容词。</p>
-          </div>
-          <div class="sechead-side">
-            <span class="aside" lang="en">In plain words, with real names —</span>
-            <button class="button button-ghost button-small" type="button" id="toggle-sheet" aria-expanded="false">展开页内书写纸</button>
+            <p class="kicker"><span lang="en">II · Five Questions</span> · 五问与样例</p>
+            <h2 id="questions-title">从五个回答，到<em>一个行动</em>。</h2>
           </div>
         </div>
-
-        <div id="active-topic-bar" class="active-topic-bar" hidden>
-          <span>正在校准的方向：<strong id="current-idea"></strong></span>
-          <button class="text-button" type="button" id="change-idea">修改方向</button>
+        <div class="two-col">
+          <div>
+            <h3>五问怎么答？</h3>
+            <p class="example-intro">在 AI 里，只回一个字母就能继续。也可以补一句实情，比如「A，上个月有两位朋友找我做访谈」。</p>
+            <ol id="question-list" class="rn-list"></ol>
+            <a class="text-button" href="#idea">回到开头，写下方向</a>
+          </div>
+          <article class="example" id="report-example" aria-label="虚构的呼召校准书样例">
+            <h3>呼召校准书 · 访谈播客 <small>示例</small></h3>
+            <p><strong>判断：缩小试做。</strong>你擅长让创作者讲出作品背后的取舍，但还不知道听众能否从中受益。</p>
+            <p><strong>7 天内第一步</strong> · 先约小林试录：「能聊 20 分钟，讲讲你为什么删掉那个功能吗？录完你听过再决定是否公开。」</p>
+            <h4>三环证据</h4>
+            <ul>
+              <li><b>禀赋 · 已见实证</b>　两位朋友主动找你做访谈。</li>
+              <li><b>邻舍 · 尚待验证</b>　有人愿意讲，还没人试听。</li>
+              <li><b>委身 · 尚待验证</b>　还没独立剪完一期。</li>
+            </ul>
+            <h4>暗礁与护栏</h4>
+            <ul>
+              <li>话题太大 → 每期只谈一个作品细节。</li>
+              <li>剪辑挤占主业 → 双周一期，每期后期不超过两小时。</li>
+            </ul>
+            <h4>30 天行动契约</h4>
+            <ul class="contract">
+              <li>给三位创作者听样片，记下他们用得上的一句话。</li>
+              <li>不做片头。</li>
+              <li>不急着约下一季嘉宾。</li>
+            </ul>
+            <p class="review">每次复盘：哪里得力？哪里耗损？对方实际受益在哪？</p>
+          </article>
         </div>
-
-        <form id="reflection-form" autocomplete="off" novalidate>
-          <ol class="rn-list">
-            <li class="q-row">
-              <span class="roman" aria-hidden="true">i</span>
-              <div class="q-body">
-                <div class="q-eb"><span lang="en">Gift</span> · 一问本钱</div>
-                <h3>禀赋溯源</h3>
-                <p class="q-ask" id="q1-desc">回看你过去十年换过的地图：这件事调用的是已被反复验证的天生禀赋（哪个具体瞬间你感到自己很难被替代？），还是拿短板硬拼？现有日常里哪块在充电，哪块已在悄悄消耗你？</p>
-                <div class="q-write" hidden>
-                  <label for="q1">你的回答（一问本钱）</label>
-                  <textarea id="q1" rows="2" maxlength="800" required aria-describedby="q1-desc" data-error="q1-err" placeholder="直白写下你最发光的瞬间，以及正在消耗你的环节……"></textarea>
-                  <div id="q1-err" class="error-msg">请写下一句关于你既有禀赋与日常体感的实话。</div>
-                </div>
-              </div>
-              <p class="q-gloss" lang="en">Talenta —<small lang="zh-CN">马太福音 25</small></p>
-            </li>
-
-            <li class="q-row">
-              <span class="roman" aria-hidden="true">ii</span>
-              <div class="q-body">
-                <div class="q-eb"><span lang="en">Unveiling</span> · 二问迷惑</div>
-                <h3>剥离外物</h3>
-                <p class="q-ask" id="q2-desc">把暴富幻想、破圈流量、体面头衔或某本畅销书的标准剧本全部拿掉——只剩下纯粹把这件事做扎实，你心里是更笃定平安了，还是会犹豫值不值？你是在回应内心，还是在缓解焦虑？</p>
-                <div class="q-write" hidden>
-                  <label for="q2">你的回答（二问迷惑）</label>
-                  <textarea id="q2" rows="2" maxlength="800" required aria-describedby="q2-desc" data-error="q2-err" placeholder="拿掉流量与光环后，真正支撑你做这件事的理由是什么？"></textarea>
-                  <div id="q2-err" class="error-msg">请写下剥离外在光环后你的真实感受。</div>
-                </div>
-              </div>
-              <p class="q-gloss" lang="en">Sine fuco —<small lang="zh-CN">不施粉饰</small></p>
-            </li>
-
-            <li class="q-row">
-              <span class="roman" aria-hidden="true">iii</span>
-              <div class="q-body">
-                <div class="q-eb"><span lang="en">Neighbour</span> · 三问邻舍</div>
-                <h3>拒绝自嗨</h3>
-                <p class="q-ask" id="q3-desc">请说出两三个真实的人名或极具体的处境：谁在什么时刻会因你做这件事说一句“帮了我大忙”？同时签清账本：它在你版图里是直接创收的产品、建立信任的桥梁，还是不背营收的长期作品？</p>
-                <div class="q-write" hidden>
-                  <label for="q3">你的回答（三问邻舍）</label>
-                  <textarea id="q3" rows="3" maxlength="800" required aria-describedby="q3-desc" data-error="q3-err" placeholder="写出 2–3 个具体名字或真实求助，以及它在你营收账本里的角色……"></textarea>
-                  <div id="q3-err" class="error-msg">请写出具体受益对象及这件事的角色定位。</div>
-                </div>
-              </div>
-              <p class="q-gloss" lang="en">Diliges proximum —<small lang="zh-CN">路加福音 10</small></p>
-            </li>
-
-            <li class="q-row">
-              <span class="roman" aria-hidden="true">iv</span>
-              <div class="q-body">
-                <div class="q-eb"><span lang="en">Narrow Gate</span> · 四问窄门</div>
-                <h3>辨别两种苦</h3>
-                <p class="q-ask" id="q4-desc">要把天赋交付出去，最让你犯怵的那两成苦活（如露脸出镜、向熟人开口收费、克制两周开一个新工具坑、承受早期冷遇），哪些是该砍掉的虚荣负担，哪些是你甘愿迎上去练的窄门本分？</p>
-                <div class="q-write" hidden>
-                  <label for="q4">你的回答（四问窄门）</label>
-                  <textarea id="q4" rows="2" maxlength="800" required aria-describedby="q4-desc" data-error="q4-err" placeholder="不要只写“可以承受”，具体写出哪道坎最别扭、打算怎么过……"></textarea>
-                  <div id="q4-err" class="error-msg">请写下你面对的核心窄门与取舍。</div>
-                </div>
-              </div>
-              <p class="q-gloss" lang="en">Porta angusta —<small lang="zh-CN">马太福音 7</small></p>
-            </li>
-
-            <li class="q-row">
-              <span class="roman" aria-hidden="true">v</span>
-              <div class="q-body">
-                <div class="q-eb"><span lang="en">Faithful</span> · 五问忠心</div>
-                <h3>小事委身三十日</h3>
-                <p class="q-ask" id="q5-desc">“人在最小的事上忠心，在大事上也忠心。”放下 Logo、片头和宏大蓝图，未来三十天不换题、不开新坑，此刻脑海里立刻跳出来、最想先交付一次最小成品的前两三位具体人选是谁？</p>
-                <div class="q-write" hidden>
-                  <label for="q5">你的回答（五问忠心）</label>
-                  <textarea id="q5" rows="2" maxlength="800" required aria-describedby="q5-desc" data-error="q5-err" placeholder="点出 1–3 个具体人选或最小交付对象，以及为什么先从他们开始……"></textarea>
-                  <div id="q5-err" class="error-msg">请写下未来三十天最先服务的具体对象。</div>
-                </div>
-              </div>
-              <p class="q-gloss" lang="en">In minimo fidelis —<small lang="zh-CN">路加福音 16</small></p>
-            </li>
-          </ol>
-
-          <div id="sheet-actions" class="actions sheet-actions" hidden>
-            <button class="button" type="submit">生成《呼召校准书》深诊提示词 <span class="arr" aria-hidden="true">→</span></button>
-            <button class="text-button" type="button" id="collapse-sheet">收起书写框</button>
-          </div>
-        </form>
-
-        <section id="deep-result" class="prompt-drawer" hidden aria-labelledby="deep-result-title">
-          <div class="drawer-head">
-            <strong id="deep-result-title">已包含你五问自述的深诊提示词</strong>
-            <span id="deep-status" class="status zh" role="status"></span>
-          </div>
-          <textarea id="deep-prompt" class="prompt-output" rows="8" readonly aria-label="包含五问自述的深诊提示词"></textarea>
-          <div class="actions">
-            <button class="button button-small" type="button" id="copy-deep">复制深诊提示词</button>
-            <button class="text-button" type="button" id="edit-answers">继续修改自述</button>
-          </div>
-        </section>
       </div>
     </section>
 
@@ -325,13 +253,16 @@
           <div class="agent-box">
             <p class="kicker"><span lang="en">Agent Skill</span> · 本地深诊</p>
             <h3>在 Claude Code / Codex / Antigravity 中使用</h3>
-            <p>把仓库克隆到你的技能目录。本地 Agent 版会先静默读取工作区已有的项目记录与停摆复盘（先阅旧案，不装失忆），再带你走完两轮校准。</p>
-            <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
-            <div class="actions">
-              <button class="button button-small" type="button" id="copy-install">复制安装命令</button>
-              <a class="button button-ghost button-small" href="https://github.com/ShaohuaDavidLee/qikeguo" target="_blank" rel="noopener">查看 GitHub 仓库 <span class="arr" aria-hidden="true">↗</span></a>
-              <span id="install-status" class="status" role="status"></span>
-            </div>
+            <p>把仓库克隆到你的技能目录。本地 Agent 会先读取工作区已有的项目记录与停摆复盘，再逐题提问，生成《呼召校准书》。</p>
+            <details>
+              <summary>查看安装命令</summary>
+              <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
+              <div class="actions">
+                <button class="button button-small" type="button" id="copy-install">复制安装命令</button>
+                <span id="install-status" class="status" role="status"></span>
+              </div>
+            </details>
+            <a class="text-button" href="https://github.com/ShaohuaDavidLee/qikeguo" target="_blank" rel="noopener">查看 GitHub 仓库</a>
           </div>
         </div>
       </div>

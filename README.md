@@ -24,9 +24,13 @@
 
 ### 1. 网页端直接使用
 
-打开 `index.html`，写下**一个**你正在考虑的方向：
-- 可一键**直接复制两轮问诊词**，粘贴到 Claude、ChatGPT、Gemini、Kimi 等常用 AI 对话，按一问一答完成两轮校准；
-- 也可点击**在页内写五问自述**，在安静的纸面清单中亲手写完五道回答，生成带自述材料的深诊提示词（所有文字仅留在本地浏览器）。
+打开[祁克果官网](https://qikeguo.caojuege.com/)或本地 `index.html`，写下**一个**你正在考虑的方向：
+- 点**复制提示词**，粘贴到 Claude、ChatGPT、Gemini、Kimi 等 AI 对话中。每次只答一题，回 `A` 即可，也能补上一句事实，或直接用自己的话回答。
+- 想先自己写？选**先在本页答五问**。每题选一项或填一句，支持返回修改。第五题答完点**复制含回答的提示词**，粘贴给 AI，直接生成报告。
+
+两种提示词都附有官网和开源仓库链接，无需 AI 联网读取。页面不上传回答。若浏览器限制自动复制，可在展开的文本框中手动复制。
+
+[《呼召校准书》样例](https://qikeguo.caojuege.com/#report-example)：先看一句判断和七天内第一步，再看三环证据、暗礁与护栏、30 天行动清单和复盘三问。没说过的事实不靠猜，证据不足就标「尚待验证」。
 
 ### 2. 在本地 Agent 中安装使用
 
@@ -46,8 +50,9 @@ git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikegu
 
 ## 目录结构
 
-- [SKILL.md](./SKILL.md)：Agent 主指令（两轮校准工作流与输出规范）
+- [SKILL.md](./SKILL.md)：Agent 主指令（逐题问答与报告模板）
 - [references/vocation-framework.md](./references/vocation-framework.md)：三环依据、四大使命暗礁与去噪辨析实务
 - [index.html](./index.html) / [style.css](./style.css) / [audit.js](./audit.js)：草诀歌「文艺复兴风格」静态着陆页与本地交互脚本
+- [prompts.js](./prompts.js)：网页表单和聊天提示词共用的题库与报告模板。修改时同步更新 `SKILL.md`，运行 `node --test` 检查。
 
 名称取意于索伦·祁克果（Søren Kierkegaard）1847 年讲章《清心志于一事》（*Purity of Heart Is to Will One Thing*）及 1835 年吉勒莱厄日记。由 [草诀歌 AI Labs](https://www.caojuege.com/) 出品并开源。
