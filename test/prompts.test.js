@@ -11,6 +11,18 @@ answers[2] += '。小林说：“我想试试”。';
 const guided = buildPrompt(topic);
 const filled = buildPrompt(topic, answers);
 
+test('黑白版保留素描、三环与六位同路人，所有本地资源随仓库提供', () => {
+  const page = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+  const css = readFileSync(join(__dirname, '..', 'style.css'), 'utf8');
+  assert.match(page, /kierkegaard-1840\.webp/);
+  assert.equal(page.match(/class="ring ring-/g).length, 3);
+  assert.equal(page.match(/<q>/g).length, 6);
+  assert.doesNotMatch(page, /fonts\.googleapis\.com|re-copy-quick|copy-deep/);
+  for (const [, path] of (page + css).matchAll(/(?:src=|href=|url\()"(\.\/[^"]+)"/g)) {
+    assert.ok(readFileSync(join(__dirname, '..', path)).length > 0, path);
+  }
+});
+
 test('网页题库、聊天提示词与本地 Skill 的五题和选项顺序一致', () => {
   assert.equal(questions.length, 5);
   assert.match(guided, /只发第 1 题，停下等我回答/);
@@ -44,6 +56,7 @@ test('两种提示词包含固定来源、方向和同一份短报告，首先�
     assert.ok(text.includes(JSON.stringify(topic)));
   }
   assert.ok(guided.includes(filled.slice(filled.indexOf('【答完五问后才交付】'))));
+  assert.ok(skill.includes(guided.slice(guided.indexOf('# 呼召校准书'), guided.indexOf('\n\n若方向唯一'))));
   for (const text of [guided, filled, skill]) {
     assert.match(text, /450 个汉字[^]*\*\*判断：[^]*\*\*7 天内第一步[^]*## 三环证据[^]*## 暗礁与护栏[^]*## 30 天行动契约[^]*\*\*每次复盘/);
     assert.equal(text.match(/^- \[ \] 不做/gm).length, 2);
