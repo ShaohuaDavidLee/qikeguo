@@ -18,8 +18,9 @@
   let current = 0;
 
   // Only static question copy goes into HTML. User input stays in form values.
-  document.querySelector('#question-list').innerHTML = questions.map(({ name, ask }) =>
-    `<li><b>${name}</b><span>${ask}</span></li>`
+  const references = ['马太福音 25', '不施粉饰', '路加福音 10', '马太福音 7', '路加福音 16'];
+  document.querySelector('#question-list').innerHTML = questions.map(({ name, ask }, i) =>
+    `<li><small>${references[i]}</small><b>${'一二三四五'[i]}问${name}</b><p>${ask}</p></li>`
   ).join('');
 
   const steps = questions.map(({ ask, choices, fill }, i) => {
@@ -87,7 +88,9 @@
       `第 ${current + 1}/${steps.length} 问 · ${questions[current].name}`;
     steps[current].hidden = false;
     steps[current].querySelector('legend').focus({ preventScroll: true });
-    sheet.scrollIntoView({ block: 'start' });
+    // Keep the direction in view when the form fits on screen.
+    const target = form.offsetHeight + 48 <= window.innerHeight ? form : sheet;
+    target.scrollIntoView({ block: 'start' });
   }
 
   openSheet.addEventListener('click', () => {

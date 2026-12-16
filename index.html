@@ -3,48 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#e5e5e5">
   <meta name="description" content="祁克果 Skill · 禀赋与呼召校准。在开新坑之前，以禀赋、邻舍、委身三环五问校准一个方向，再用三十日小事忠心验证。">
   <title>祁克果 Skill · 清心，是志于一事</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;700;900&amp;display=swap">
+  <link rel="preload" href="./fonts/qkg-display-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./prompts.js" defer></script>
   <script src="./audit.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="./" aria-label="祁克果 Skill 首页">祁克果 <em lang="en">Skill</em></a>
-      <nav class="top-nav" aria-label="页面导航">
-        <a href="#origin">三环与四礁</a>
-        <a href="#questions">五问与样例</a>
-        <a href="#method">辨析与安装</a>
-        <a class="button button-small top-link" href="#method">安装 Skill <span class="arr" aria-hidden="true">→</span></a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="lockup" href="./" aria-label="祁克果 Skill 首页">
+        <span class="mark">祁克果<span class="ext" lang="en">.skill</span></span>
+        <span class="tag">草诀歌之笔</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#circles">三环</a>
+        <a href="#questions">五问</a>
+        <a class="keep" href="#install">安装</a>
+        <a href="https://github.com/ShaohuaDavidLee/qikeguo">开源</a>
+        <a href="https://www.caojuege.com/">草诀歌 AI Labs</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ============ Hero ============ -->
-    <div class="spread wrap">
-      <section class="desk" aria-labelledby="title">
+    <!-- 首屏：一句话，一个方向 -->
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-wm" aria-hidden="true">清心</div>
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="badge rise"><i class="dot" aria-hidden="true"></i><span lang="en">Vocation Audit</span> · 禀赋与呼召校准</span>
-          <h1 id="title" class="rise d1">清心，<br>是志于<em>一事</em>。</h1>
-          <hr class="gold-rule rise d1" aria-hidden="true">
-          <p class="lead rise d2">
+          <h1 id="title">清心，<br><em>是志于一事。</em></h1>
+          <p class="lead">
             开新坑或换方向之前，先问清三件事：这是<b>交在你手里的那份禀赋</b>吗？它<b>真实服事到谁</b>？为了成全它，你<b>愿不愿意走那道窄门</b>？
           </p>
-          <p class="intro rise d2">不替你算命，也不替你妄称天意——只帮你把证据摊上桌面，再用三十日小事忠心验证。</p>
+
+          <p class="hero-note">不替你算命，也不替你妄称天意——只帮你把证据摊上桌面，再用三十日小事忠心验证。</p>
+          <div class="actions hero-actions">
+            <a class="btn" href="#questions">开始校准
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+            </a>
+            <a class="btn ghost" href="#install">安装到本地 Agent</a>
+          </div>
         </div>
 
-        <div class="exercise rise d3">
-          <form id="idea-form" autocomplete="off" novalidate>
+        <figure class="hero-figure">
+          <img src="./assets/kierkegaard-1840.webp" width="564" height="796" fetchpriority="high"
+            alt="索伦·祁克果的铅笔素描肖像，约 1840 年，衣领以下只勾了轮廓，是一幅未完成稿。">
+          <figcaption>索伦·祁克果，约 1840 年。堂兄 N. C. 祁克果绘，未完成稿，丹麦皇家图书馆藏。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 三环 -->
+    <section id="circles" class="section" aria-labelledby="circles-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="circles-title" class="section-q">不是野心审计，<br><em>是三环相交之处。</em></h2>
+          <p class="section-lead">原版野心审计只问“这活儿合不合我胃口”，容易给闭门造玩具亮绿灯；只盯着变现套利，又会被外物牵着走。校准要同时看三处，并避开四处暗礁。</p>
+        </div>
+
+        <div class="circles">
+          <svg class="venn" viewBox="-212 -226 424 400" role="img" aria-labelledby="venn-title">
+            <title id="venn-title">三个相交的圆：禀赋、邻舍、委身。三者重叠的中心被涂成实心。</title>
+            <g class="ring ring-a"><circle cx="0" cy="-101.61" r="118"/></g>
+            <g class="ring ring-b"><circle cx="-88" cy="50.81" r="118"/></g>
+            <g class="ring ring-c"><circle cx="88" cy="50.81" r="118"/></g>
+            <path class="core" d="M0 -27.8 A118 118 0 0 1 24.08 13.9 A118 118 0 0 1 -24.08 13.9 A118 118 0 0 1 0 -27.8 Z"/>
+            <text x="0" y="-146">禀赋</text>
+            <text x="-124" y="98">邻舍</text>
+            <text x="124" y="98">委身</text>
+          </svg>
+
+          <dl class="defs">
+            <div class="def">
+              <dt>禀赋<span lang="en">Gift</span></dt>
+              <dd>过去十几年反复被验证、对别人像苦役而你自然通透的原石。不是盯着别人手里的五千两眼红，而是认出自己被造成了什么材料。</dd>
+            </div>
+            <div class="def">
+              <dt>邻舍<span lang="en">Neighbour</span></dt>
+              <dd>恩赐不为自娱自乐而赐。说得出具体受益人的名字与处境，有人愿用深度时间或金钱投票——否则先诚实叫它爱好，而非事业。</dd>
+            </div>
+            <div class="def">
+              <dt>委身<span lang="en">Commitment</span></dt>
+              <dd>为把半成品的天赋交付给人，你愿背负的窄门代价。分清该砍掉的“虚荣内耗”与该迎上去练的“管家基本功”。</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="thesis">
+          <blockquote>“呼召之地，是你内心深处的喜乐与世界深切的饥渴相遇之处。”</blockquote>
+          <figcaption>弗雷德里克·布赫纳 <span lang="en">Frederick Buechner</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 六位同路人（石墨反转段） -->
+    <section id="voices" class="band" aria-labelledby="voices-title">
+      <div class="container voices-grid">
+        <div class="voices-head">
+          <h2 id="voices-title" class="section-q">六个人，<br><em>答过同一个问题。</em></h2>
+          <p>这是对作者影响最深的六个人。他们各用一句话回答过“你该做什么”，恰好两两落在三环上。</p>
+        </div>
+
+        <div class="voices">
+          <section class="voice-group" aria-labelledby="vg-gift">
+            <h3 id="vg-gift">禀赋</h3>
+            <ul>
+              <li><b>蔡志忠</b><q>每个小孩都是天才，只是他妈妈不知道。</q><cite>漫画家</cite></li>
+              <li><b>纳瓦尔</b><q>对别人像苦役、对你却像玩耍的事。</q><cite>《纳瓦尔宝典》</cite></li>
+            </ul>
+          </section>
+          <section class="voice-group" aria-labelledby="vg-neighbour">
+            <h3 id="vg-neighbour">邻舍</h3>
+            <ul>
+              <li><b>乔布斯</b><q>用产品去表达感受和感激。</q><cite>《史蒂夫·乔布斯传》</cite></li>
+              <li><b>纪伯伦</b><q>将你的灵魂之气注入到你的产品中。</q><cite>《先知·论工作》</cite></li>
+            </ul>
+          </section>
+          <section class="voice-group" aria-labelledby="vg-commit">
+            <h3 id="vg-commit">委身</h3>
+            <ul>
+              <li><b>祁克果</b><q>找到那个“我能为之生、为之死的理念”。</q><cite>吉勒莱厄日记，1835</cite></li>
+              <li><b>李小龙</b><q>诚实、完整地表达你自己。</q><cite>1971 年电视访谈</cite></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四礁 -->
+    <section id="reefs" class="section" aria-labelledby="reefs-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="reefs-title" class="section-q">四处隐蔽暗礁</h2>
+        </div>
+        <dl class="rows">
+          <div class="row">
+            <dt>宿命寻宝陷阱</dt>
+            <dd>把使命当成某处藏好的现成答案，一遇卡壳或冷遇就怀疑“这还不是真天命”而换赛道漂流。真相是：使命多半是在长期委身里长出来的。</dd>
+          </div>
+          <div class="row">
+            <dt>借“非我天赋”逃避窄门</dt>
+            <dd>把造作品奉为清高，把分发、看数据、向熟人开口收费当成世俗；每到该验证商业闭环时，就忍不住花两周再写个免费新小工具换点赞。</dd>
+          </div>
+          <div class="row">
+            <dt>使命通胀</dt>
+            <dd>词太大，看不上先服务好眼前十个人的小事起步，总想先搭一套大平台或宣言；又怕失败等于“人生使命破产”而迟迟不敢见市场。</dd>
+          </div>
+          <div class="row">
+            <dt>被畅销书公式绑架</dt>
+            <dd>错把别人面向成熟职业矿工卖铲子的剧本，生套在自己从零寻路的社群上；忘了许多好产品恰恰是从真收费的深度服务里长出来的。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 五问 -->
+    <section id="questions" class="section" aria-labelledby="questions-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="questions-title" class="section-q">需要你诚实回答的<br><em>五个问题</em></h2>
+          <p class="section-lead" id="idea-hint">把提示词粘贴到常用 AI，一次答一问。只回一个字母也可以。若能补上一个人、一件事，判断就多一份依据。</p>
+        </div>
+
+        <div class="direction">
+          <form id="idea-form" class="one-line" autocomplete="off" novalidate>
             <div class="field">
-              <label for="idea">写下一个你想校准的方向</label>
-              <span id="idea-hint" class="field-hint">把提示词粘贴到常用 AI，它会一次问一题。答完五问，得到一页《呼召校准书》。</span>
+              <label for="idea">你想校准的唯一方向</label>
               <textarea id="idea" rows="2" maxlength="400" required
                 aria-describedby="idea-hint"
                 placeholder="例如：做一档访谈播客，聊创作者为什么做这件作品。"></textarea>
@@ -59,8 +186,8 @@
               <p id="answer-error" class="error-msg" role="alert" hidden>请选择一项，或写一句自己的回答。</p>
             </div>
             <div class="actions">
-              <button class="button button-ghost" type="button" id="previous" hidden>上一问</button>
-              <button class="button" type="submit" id="primary">复制提示词</button>
+              <button class="btn ghost" type="button" id="previous" hidden>上一问</button>
+              <button class="btn" type="submit" id="primary">复制提示词</button>
               <button class="text-button" type="button" id="open-sheet" aria-controls="sheet" aria-expanded="false">先在本页答五问</button>
             </div>
           </form>
@@ -73,117 +200,11 @@
           <noscript>此页面的提示词生成需要 JavaScript，你也可以直接阅读并使用 <a href="./SKILL.md">SKILL.md</a>。</noscript>
           <p class="privacy">本页不上传你的回答。<a href="#report-example">看报告样例</a></p>
         </div>
-      </section>
 
-      <div class="portrait-col rise d2">
-        <figure class="portrait">
-          <img src="./assets/kierkegaard.webp" width="1120" height="1400" fetchpriority="high"
-            alt="年轻的索伦·祁克果坐在窗边书案前，手持羽毛笔沉思的肖像画。">
-          <figcaption class="caption" lang="en">Søren Kierkegaard · Gilleleje, 1835</figcaption>
-        </figure>
-        <p class="diary-note">
-          “我真正需要的，是弄清楚我该做什么，而不是该知道什么……找到一个对我而言为真的真理。”
-          <cite lang="en">— Journal at Gilleleje, 1 August 1835</cite>
-        </p>
-      </div>
-    </div>
-
-    <!-- ============ I · 三环与四礁 ============ -->
-    <section id="origin" class="section" aria-labelledby="origin-title">
-      <div class="wrap">
-        <div class="sechead">
-          <div class="sechead-lead">
-            <p class="kicker"><span lang="en">I · Origin</span> · 三环与四礁</p>
-            <h2 id="origin-title">不是野心审计，<br>是<em>三环相交</em>之处。</h2>
-            <p>原版野心审计只问“这活儿合不合我胃口”，容易给闭门造玩具亮绿灯；只盯着变现套利，又会被外物牵着走。校准要同时看三处，并避开四处暗礁。</p>
-          </div>
-          <span class="aside" lang="en">Three circles, four reefs —</span>
-        </div>
-
-        <div class="two-col">
+        <div class="reading">
           <div>
-            <p class="col-label"><span lang="en">Three Circles</span> · 呼召三环</p>
-            <ol class="rn-list">
-              <li class="rn-row">
-                <span class="roman" aria-hidden="true">i</span>
-                <div>
-                  <h3>禀赋<span class="en" lang="en">gift</span></h3>
-                  <p>过去十几年反复被验证、对别人像苦役而你自然通透的原石。不是盯着别人手里的五千两眼红，而是认出自己被造成了什么材料。</p>
-                </div>
-              </li>
-              <li class="rn-row">
-                <span class="roman" aria-hidden="true">ii</span>
-                <div>
-                  <h3>邻舍<span class="en" lang="en">neighbour</span></h3>
-                  <p>恩赐不为自娱自乐而赐。说得出具体受益人的名字与处境，有人愿用深度时间或金钱投票——否则先诚实叫它爱好，而非事业。</p>
-                </div>
-              </li>
-              <li class="rn-row">
-                <span class="roman" aria-hidden="true">iii</span>
-                <div>
-                  <h3>委身<span class="en" lang="en">commitment</span></h3>
-                  <p>为把半成品的天赋交付给人，你愿背负的窄门代价。分清该砍掉的“虚荣内耗”与该迎上去练的“管家基本功”。</p>
-                </div>
-              </li>
-            </ol>
-
-            <figure class="buechner">
-              <blockquote>“呼召之地，是你内心<em>深处的喜乐</em>与世界<em>深切的饥渴</em>相遇之处。”</blockquote>
-              <figcaption>— 弗雷德里克·布赫纳（<span class="latin" lang="en">Frederick Buechner</span>）</figcaption>
-            </figure>
-          </div>
-
-          <div>
-            <p class="col-label"><span lang="en">Four Reefs</span> · 四处隐蔽暗礁</p>
-            <ol class="rn-list">
-              <li class="rn-row">
-                <span class="num-serif" aria-hidden="true">01</span>
-                <div>
-                  <h3>宿命寻宝陷阱</h3>
-                  <p>把使命当成某处藏好的现成答案，一遇卡壳或冷遇就怀疑“这还不是真天命”而换赛道漂流。真相是：使命多半是在长期委身里长出来的。</p>
-                </div>
-              </li>
-              <li class="rn-row">
-                <span class="num-serif" aria-hidden="true">02</span>
-                <div>
-                  <h3>借“非我天赋”逃避窄门</h3>
-                  <p>把造作品奉为清高，把分发、看数据、向熟人开口收费当成世俗；每到该验证商业闭环时，就忍不住花两周再写个免费新小工具换点赞。</p>
-                </div>
-              </li>
-              <li class="rn-row">
-                <span class="num-serif" aria-hidden="true">03</span>
-                <div>
-                  <h3>使命通胀</h3>
-                  <p>词太大，看不上先服务好眼前十个人的小事起步，总想先搭一套大平台或宣言；又怕失败等于“人生使命破产”而迟迟不敢见市场。</p>
-                </div>
-              </li>
-              <li class="rn-row">
-                <span class="num-serif" aria-hidden="true">04</span>
-                <div>
-                  <h3>被畅销书公式绑架</h3>
-                  <p>错把别人面向成熟职业矿工卖铲子的剧本，生套在自己从零寻路的社群上；忘了许多好产品恰恰是从真收费的深度服务里长出来的。</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ II · 五问 ============ -->
-    <section id="questions" class="section" aria-labelledby="questions-title">
-      <div class="wrap">
-        <div class="sechead">
-          <div class="sechead-lead">
-            <p class="kicker"><span lang="en">II · Five Questions</span> · 五问与样例</p>
-            <h2 id="questions-title">从五个回答，到<em>一个行动</em>。</h2>
-          </div>
-        </div>
-        <div class="two-col">
-          <div>
-            <h3>五问怎么答？</h3>
-            <p class="example-intro">在 AI 里，只回一个字母就能继续。也可以补一句实情，比如「A，上个月有两位朋友找我做访谈」。</p>
-            <ol id="question-list" class="rn-list"></ol>
+            <h3>五问</h3>
+            <ol id="question-list"></ol>
             <a class="text-button" href="#idea">回到开头，写下方向</a>
           </div>
           <article class="example" id="report-example" aria-label="虚构的呼召校准书样例">
@@ -213,81 +234,50 @@
       </div>
     </section>
 
-    <!-- ============ III · 校准辨析与 Agent 安装 ============ -->
-    <section id="method" class="section" aria-labelledby="method-title">
-      <div class="wrap">
-        <div class="sechead">
-          <div class="sechead-lead">
-            <p class="kicker"><span lang="en">III · Discernment</span> · 辨析与安装</p>
-            <h2 id="method-title">穿过热闹叙事，<br>回到具体<em>器物与契约</em>。</h2>
-            <p>五问写完之后，祁克果 Skill 不会顺着你的愿景写商业计划书，而是按三条管家准绳替你切脉开方。</p>
+    <!-- 安装 -->
+    <section id="install" class="section" aria-labelledby="install-title">
+      <div class="container install">
+        <h2 id="install-title" class="section-q">在 Claude Code / Codex / Antigravity 中使用</h2>
+        <p class="section-lead">把仓库克隆到你的技能目录。本地 Agent 会先读工作区里已有的项目记录与复盘，再逐题提问。已经答过的，不必重写。</p>
+        <details class="install-box">
+          <summary>查看安装命令</summary>
+          <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
+          <div class="actions">
+            <button class="btn small" type="button" id="copy-install">复制安装命令</button>
+            <a class="btn ghost small" href="https://github.com/ShaohuaDavidLee/qikeguo" target="_blank" rel="noopener">查看 GitHub 仓库
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
+            </a>
+            <span id="install-status" class="status" role="status"></span>
           </div>
-          <span class="aside" lang="en">From vessel to soul —</span>
-        </div>
-
-        <div class="two-col">
-          <ol class="rn-list">
-            <li class="rn-row">
-              <span class="roman" aria-hidden="true">i</span>
-              <div>
-                <h3>由器入道，防悬空清谈</h3>
-                <p>越关心产品底下的动机、文学与审美，越要把切口钉在看得见的具体细节上；不背营收的信任桥梁必须定死工时硬上限，防被财务焦虑反杀。</p>
-              </div>
-            </li>
-            <li class="rn-row">
-              <span class="roman" aria-hidden="true">ii</span>
-              <div>
-                <h3>筛除分销噪音，立双层管家契约</h3>
-                <p>从繁杂的外部求助里筛掉借渠道带货的噪音，认出市场已用脚投票的真禀赋；公共开源层慷慨白给，定制陪跑层堂堂正正收工价立契约。</p>
-              </div>
-            </li>
-            <li class="rn-row">
-              <span class="roman" aria-hidden="true">iii</span>
-              <div>
-                <h3>管住开新坑的手，在深度服务里孕育产品</h3>
-                <p>当面点破“花两周写个新工具逃避开口收费”的惯性；先亲手为三五个人交付真结果，重复最痛的那道手艺，才会长出不得不做的厚产品。</p>
-              </div>
-            </li>
-          </ol>
-
-          <div class="agent-box">
-            <p class="kicker"><span lang="en">Agent Skill</span> · 本地深诊</p>
-            <h3>在 Claude Code / Codex / Antigravity 中使用</h3>
-            <p>把仓库克隆到你的技能目录。本地 Agent 会先读取工作区已有的项目记录与停摆复盘，再逐题提问，生成《呼召校准书》。</p>
-            <details>
-              <summary>查看安装命令</summary>
-              <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
-              <div class="actions">
-                <button class="button button-small" type="button" id="copy-install">复制安装命令</button>
-                <span id="install-status" class="status" role="status"></span>
-              </div>
-            </details>
-            <a class="text-button" href="https://github.com/ShaohuaDavidLee/qikeguo" target="_blank" rel="noopener">查看 GitHub 仓库</a>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- ============ 落款 Colophon ============ -->
+  <!-- 落款 -->
   <footer class="colophon">
-    <div class="colophon-inner">
-      <p class="kicker"><span lang="en">Colophon</span> · 落款</p>
-      <p class="colophon-quote">“心怀二意的人，<br>在他一切所行的路上<em>都没有定见</em>。”</p>
+    <div class="container colophon-inner">
+      <p class="colophon-quote">“心怀二意的人，<br>在他一切所行的路上都没有定见。”</p>
       <p class="colophon-by">《雅各书》1:8 · 祁克果 1847 年讲章《清心志于一事》由此展开</p>
-      <hr class="gold-rule" aria-hidden="true">
       <p class="colophon-note">每一条好路都有它的周五下午。祁克果不替你免去苦头，只陪你确认：这份苦，是不是你该认领的那一份。</p>
     </div>
 
-    <div class="wrap footer-bar">
-      <a class="footer-mark" href="https://www.caojuege.com/">草诀歌 <em lang="en">AI Labs</em></a>
+    <div class="container footer-bar">
+      <a class="footer-mark" href="https://www.caojuege.com/"><i class="dot" aria-hidden="true"></i>草诀歌 AI Labs</a>
       <div class="footer-links">
         <a href="https://simaqian.caojuege.com/">司马迁.skill</a>
         <a href="https://b.caojuege.com/">包青天.skill</a>
         <a href="https://justinwelsh.me/guides/ambition-audit">Ambition Audit 出处</a>
-        <a href="https://github.com/ShaohuaDavidLee/qikeguo">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits" lang="la">Puritas cordis est unum velle</a>
+        <a href="https://github.com/ShaohuaDavidLee/qikeguo">GitHub</a>
       </div>
-      <a class="work-title" lang="en" href="https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits">Puritas cordis est unum velle —</a>
+    </div>
+
+    <div class="container footer-dev">
+      <span>开发者</span>
+      <a href="https://www.caojuege.com/davidli">韶华 David
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
+      </a>
     </div>
   </footer>
 </body>
