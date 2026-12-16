@@ -330,7 +330,8 @@ textarea {
 
 textarea::placeholder { color: var(--muted); opacity: 1; }
 textarea:focus-visible { outline-offset: 1px; border-color: var(--ink); }
-textarea, h2, #sheet, #primary, #report-example { scroll-margin-block-start: 92px; }
+textarea, h2, #primary, #report-example { scroll-margin-block-start: 92px; }
+#copy-status { scroll-margin-block-end: 20px; }
 
 .error-msg {
   margin-top: 8px;
@@ -552,6 +553,7 @@ summary {
 
 /* ===== 逐题作答 ===== */
 #sheet {
+  scroll-margin-block-start: 78px;
   margin-top: 18px;
   padding-top: 10px;
   border-top: 1px solid var(--hair);
@@ -571,6 +573,7 @@ summary {
   padding: 0;
   margin-block: 4px 16px;
   font: 700 20px/1.55 var(--serif);
+  text-wrap: balance;
 }
 .choices {
   display: grid;

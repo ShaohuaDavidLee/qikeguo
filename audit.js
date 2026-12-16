@@ -4,6 +4,8 @@
   const { questions, buildPrompt } = qikeguo;
   const form = document.querySelector('#idea-form');
   const idea = document.querySelector('#idea');
+  const hint = document.querySelector('#idea-hint');
+  const chatHint = hint.textContent;
   const ideaError = document.querySelector('#idea-error');
   const sheet = document.querySelector('#sheet');
   const openSheet = document.querySelector('#open-sheet');
@@ -89,7 +91,9 @@
   }
 
   openSheet.addEventListener('click', () => {
-    if (checkTopic()) showStep(current);
+    if (!checkTopic()) return;
+    hint.textContent = '每题选一项或填一句。答完后，把含回答的提示词粘贴给 AI 生成报告。';
+    showStep(current);
   });
   previous.addEventListener('click', () => showStep(current - 1));
   document.querySelector('#close-sheet').addEventListener('click', () => {
@@ -99,8 +103,10 @@
     openSheet.hidden = false;
     openSheet.setAttribute('aria-expanded', 'false');
     openSheet.textContent = '继续在本页作答';
+    hint.textContent = chatHint;
     primary.textContent = '复制提示词';
-    primary.focus();
+    primary.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'center' });
   });
   form.addEventListener('input', () => {
     resetPreview();
@@ -162,6 +168,7 @@
       status.textContent = withAnswers
         ? '已复制五问和回答。粘贴到 AI 对话，直接生成《呼召校准书》。'
         : '已复制。粘贴到 ChatGPT、Claude 或 Kimi，开始第一问。';
+      status.scrollIntoView({ block: 'nearest' });
     } else {
       status.textContent = '浏览器未能自动复制。请手动复制下方全文，再粘贴到 AI 对话。';
       output.focus();
