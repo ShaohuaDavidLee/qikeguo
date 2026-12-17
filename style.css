@@ -96,9 +96,30 @@ img, svg { display: block; max-width: 100%; }
 .lockup .mark { font: 700 19px/1 var(--font-display); letter-spacing: .03em; }
 .lockup .ext { color: var(--c-graphite); letter-spacing: 0; }
 .lockup .tag { font-size: 11px; letter-spacing: .24em; color: var(--c-muted); }
-.nav-links { display: flex; gap: 30px; font-size: 13px; color: var(--c-muted); }
+.nav-links { display: flex; gap: 30px; margin-left: auto; font-size: 13px; color: var(--c-muted); }
 .nav-links a { padding-block: 6px; transition: color .25s; }
 .nav-links a:hover { color: var(--c-ink); }
+
+/* ===== 风格切换：黑白 / 文艺复兴 ===== */
+:root:not([data-theme="renaissance"]) .rn { display: none !important; }
+.style-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  border: 1px solid var(--c-line-strong);
+}
+.style-switch button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.style-switch button:hover { color: var(--c-ink); }
+.style-switch button[aria-pressed="true"] { background: var(--c-graphite); color: var(--c-on-dark); cursor: default; }
 
 /* ===== 按钮 ===== */
 .btn {
@@ -600,6 +621,8 @@ summary {
 
 @media (max-width: 759px) {
   .nav-links a:not(.keep) { display: none; }
+  .nav-inner { gap: 18px; }
+  .style-switch button { padding: 0 9px; }
   .lockup .tag { display: none; }
   .def { grid-template-columns: 1fr; gap: 10px; padding-block: 24px; }
   .def dt span { display: inline; margin: 0 0 0 12px; }
@@ -618,6 +641,6 @@ summary {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn svg, .text-button, .nav-links a, .footer-links a, .footer-dev a, textarea { transition: none; }
+  .btn, .btn svg, .text-button, .nav-links a, .footer-links a, .footer-dev a, textarea, .style-switch button { transition: none; }
   .btn:hover svg, .hero-actions .btn:hover svg { transform: none; }
 }

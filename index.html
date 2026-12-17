@@ -7,9 +7,18 @@
   <meta name="description" content="祁克果 Skill · 禀赋与呼召校准。在开新坑之前，以禀赋、邻舍、委身三环五问校准一个方向，再用三十日小事忠心验证。">
   <title>祁克果 Skill · 清心，是志于一事</title>
   <link rel="preload" href="./fonts/qkg-display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* 两套风格：默认「黑白」；?style=renaissance 或上次的选择会切到「文艺复兴」。首帧前写好，避免闪烁。 */
+    try {
+      var s = new URLSearchParams(location.search).get('style') || localStorage.getItem('qkg-style');
+      if (s === 'renaissance') document.documentElement.dataset.theme = s;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./renaissance.css">
   <script src="./prompts.js" defer></script>
   <script src="./audit.js" defer></script>
+  <script src="./theme.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -25,6 +34,10 @@
         <a href="https://github.com/ShaohuaDavidLee/qikeguo">开源</a>
         <a href="https://www.caojuege.com/">草诀歌 AI Labs</a>
       </nav>
+      <div class="style-switch" role="group" aria-label="页面风格">
+        <button type="button" data-style="sketch" aria-pressed="true">黑白</button>
+        <button type="button" data-style="renaissance" aria-pressed="false">文艺复兴</button>
+      </div>
     </div>
   </header>
 
@@ -34,6 +47,7 @@
       <div class="hero-wm" aria-hidden="true">清心</div>
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="rn rn-kicker hero-kicker" lang="la" aria-hidden="true">Puritas cordis est unum velle</p>
           <h1 id="title">清心，<br><em>是志于一事。</em></h1>
           <p class="lead">
             开新坑或换方向之前，先问清三件事：这是<b>交在你手里的那份禀赋</b>吗？它<b>真实服事到谁</b>？为了成全它，你<b>愿不愿意走那道窄门</b>？
@@ -49,8 +63,15 @@
         </div>
 
         <figure class="hero-figure">
-          <img src="./assets/kierkegaard-1840.webp" width="564" height="796" fetchpriority="high"
+          <svg class="rn plate" viewBox="-200 -200 400 400" aria-hidden="true">
+            <circle r="172"/><circle r="176" class="ticks-fine"/><circle r="182" class="ticks"/>
+            <path class="guide" d="M-200 0H200M0-200V200M-141 -141L141 141M141 -141L-141 141"/>
+            <circle r="118" class="guide"/>
+          </svg>
+          <img class="sketch" src="./assets/kierkegaard-1840.webp" width="564" height="796" fetchpriority="high"
             alt="索伦·祁克果的铅笔素描肖像，约 1840 年，衣领以下只勾了轮廓，是一幅未完成稿。">
+          <img class="rn sanguine" src="./assets/kierkegaard-sanguine.webp" width="564" height="796" loading="lazy"
+            alt="索伦·祁克果的素描肖像，约 1840 年，以红粉笔色调呈现，衣领以下只勾了轮廓，是一幅未完成稿。">
           <figcaption>索伦·祁克果，约 1840 年。堂兄 N. C. 祁克果绘，未完成稿，丹麦皇家图书馆藏。</figcaption>
         </figure>
       </div>
@@ -60,16 +81,31 @@
     <section id="circles" class="section" aria-labelledby="circles-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="circles-title" class="section-q">不是野心审计，<br><em>是三环相交之处。</em></h2>
+          <h2 id="circles-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>I</i>三环</span>不是野心审计，<br><em>是三环相交之处。</em></h2>
           <p class="section-lead">原版野心审计只问“这活儿合不合我胃口”，容易给闭门造玩具亮绿灯；只盯着变现套利，又会被外物牵着走。校准要同时看三处，并避开四处暗礁。</p>
         </div>
 
         <div class="circles">
           <svg class="venn" viewBox="-212 -226 424 400" role="img" aria-labelledby="venn-title">
             <title id="venn-title">三个相交的圆：禀赋、邻舍、委身。三者重叠的中心被涂成实心。</title>
-            <g class="ring ring-a"><circle cx="0" cy="-101.61" r="118"/></g>
-            <g class="ring ring-b"><circle cx="-88" cy="50.81" r="118"/></g>
-            <g class="ring ring-c"><circle cx="88" cy="50.81" r="118"/></g>
+            <defs>
+              <g id="venn-scale" fill="none" stroke="currentColor">
+                <circle r="115.8" stroke-width=".27" opacity=".75"/>
+                <circle r="121.5" stroke-width="2.45" stroke-dasharray=".28 2.106" opacity=".55"/>
+                <circle r="123" stroke-width="5.2" stroke-dasharray=".38 11.6955" opacity=".72"/>
+                <circle r="102" stroke-width=".32" stroke-dasharray="2 1" opacity=".4"/>
+              </g>
+              <pattern id="venn-hatch" patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(27)">
+                <path d="M0 0V2.4"/>
+              </pattern>
+            </defs>
+            <g class="rn construction">
+              <path d="M-240 0H240M0-224V250M-205 118.35L205-118.35M205 118.35L-205-118.35"/>
+              <circle r="101.6"/><circle r="104.6"/>
+            </g>
+            <g class="ring ring-a"><g transform="translate(0 -101.61)"><use class="rn scale" href="#venn-scale"/></g><circle cx="0" cy="-101.61" r="118"/></g>
+            <g class="ring ring-b"><g transform="translate(-88 50.81)"><use class="rn scale" href="#venn-scale"/></g><circle cx="-88" cy="50.81" r="118"/></g>
+            <g class="ring ring-c"><g transform="translate(88 50.81)"><use class="rn scale" href="#venn-scale"/></g><circle cx="88" cy="50.81" r="118"/></g>
             <path class="core" d="M0 -27.8 A118 118 0 0 1 24.08 13.9 A118 118 0 0 1 -24.08 13.9 A118 118 0 0 1 0 -27.8 Z"/>
             <text x="0" y="-146">禀赋</text>
             <text x="-124" y="98">邻舍</text>
@@ -93,6 +129,10 @@
         </div>
 
         <figure class="thesis">
+          <svg class="rn fleuron" viewBox="-60 -12 120 24" aria-hidden="true">
+            <path d="M-58 0H-18M18 0H58"/>
+            <g transform="scale(.075)"><circle cy="-101.61" r="118"/><circle cx="-88" cy="50.81" r="118"/><circle cx="88" cy="50.81" r="118"/></g>
+          </svg>
           <blockquote>“呼召之地，是你内心深处的喜乐与世界深切的饥渴相遇之处。”</blockquote>
           <figcaption>弗雷德里克·布赫纳 <span lang="en">Frederick Buechner</span></figcaption>
         </figure>
@@ -103,7 +143,7 @@
     <section id="voices" class="band" aria-labelledby="voices-title">
       <div class="container voices-grid">
         <div class="voices-head">
-          <h2 id="voices-title" class="section-q">六个人，<br><em>答过同一个问题。</em></h2>
+          <h2 id="voices-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>II</i>六人</span>六个人，<br><em>答过同一个问题。</em></h2>
           <p>这是对作者影响最深的六个人。他们各用一句话回答过“你该做什么”，恰好两两落在三环上。</p>
         </div>
 
@@ -137,7 +177,7 @@
     <section id="reefs" class="section" aria-labelledby="reefs-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="reefs-title" class="section-q">四处隐蔽暗礁</h2>
+          <h2 id="reefs-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>III</i>四礁</span>四处隐蔽暗礁</h2>
         </div>
         <dl class="rows">
           <div class="row">
@@ -164,7 +204,7 @@
     <section id="questions" class="section" aria-labelledby="questions-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="questions-title" class="section-q">需要你诚实回答的<br><em>五个问题</em></h2>
+          <h2 id="questions-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>IV</i>五问</span>需要你诚实回答的<br><em>五个问题</em></h2>
           <p class="section-lead" id="idea-hint">把提示词粘贴到常用 AI，一次答一问。只回一个字母也可以。若能补上一个人、一件事，判断就多一份依据。</p>
         </div>
 
@@ -237,7 +277,7 @@
     <!-- 安装 -->
     <section id="install" class="section" aria-labelledby="install-title">
       <div class="container install">
-        <h2 id="install-title" class="section-q">在 Claude Code / Codex / Antigravity 中使用</h2>
+        <h2 id="install-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>V</i>安装</span>在 Claude Code / Codex / Antigravity 中使用</h2>
         <p class="section-lead">把仓库克隆到你的技能目录。本地 Agent 会先读工作区里已有的项目记录与复盘，再逐题提问。已经答过的，不必重写。</p>
         <details class="install-box">
           <summary>查看安装命令</summary>
@@ -257,7 +297,20 @@
   <!-- 落款 -->
   <footer class="colophon">
     <div class="container colophon-inner">
+      <div class="rn gilt-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <svg class="rn foil-seal" viewBox="-250 -250 500 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="foil" x1="0" x2=".93" y1=".22" y2=".71">
+            <stop stop-color="#ffeba2"/><stop offset=".23" stop-color="#ce9c54"/><stop offset=".54" stop-color="#fff2b5"/><stop offset=".78" stop-color="#e4b35b"/><stop offset="1" stop-color="#ffe49a"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#foil)" stroke-width="9" transform="translate(0 19)">
+          <circle cy="-101.61" r="118"/><circle cx="-88" cy="50.81" r="118"/><circle cx="88" cy="50.81" r="118"/>
+        </g>
+        <path transform="translate(0 19)" fill="#f3d08a" d="M0 -27.8 A118 118 0 0 1 24.08 13.9 A118 118 0 0 1 -24.08 13.9 A118 118 0 0 1 0 -27.8 Z"/>
+      </svg>
       <p class="colophon-quote">“心怀二意的人，<br>在他一切所行的路上都没有定见。”</p>
+      <svg class="rn foil-rule" viewBox="-135 -14 270 28" aria-hidden="true"><path d="M-131 0H-32M32 0H131"/><path class="gem" d="M0 -9 L9 0 0 9 -9 0Z"/></svg>
       <p class="colophon-by">《雅各书》1:8 · 祁克果 1847 年讲章《清心志于一事》由此展开</p>
       <p class="colophon-note">每一条好路都有它的周五下午。祁克果不替你免去苦头，只陪你确认：这份苦，是不是你该认领的那一份。</p>
     </div>

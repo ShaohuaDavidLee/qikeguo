@@ -1,0 +1,415 @@
+/* 祁克果.skill · 文艺复兴风格
+   与「黑白」共用同一份 HTML 与文案，只在 <html data-theme="renaissance"> 下生效。
+   取自「文艺复兴 Design System」：暖白纸、三级墨、朱红强调、金褐串场、拉丁斜体旁注、罗马数字；
+   并借用宣传片里的元素：圆规刻度的三环、斜线排印的交集、红粉笔素描、书布封面与烫金三环。 */
+
+@font-face {
+  font-family: "QKG Latin";
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./fonts/ebg-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "QKG Latin";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./fonts/ebg-roman.woff2") format("woff2");
+}
+
+/* 切换时的淡入淡出（两套风格都适用） */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+/* ===== 色彩与字体 ===== */
+html[data-theme="renaissance"] {
+  --c-bg: #f7f7f4;
+  --c-surface: #ffffff;
+  --c-surface-50: rgba(255, 255, 255, .62);
+  --c-ink: #26251e;
+  --c-ink-soft: #4a4636;
+  --c-graphite: #26251e;
+  --c-muted: #7c7460;
+  --c-line: rgba(38, 37, 30, .12);
+  --c-line-strong: rgba(38, 37, 30, .22);
+  --c-on-dark: #f7f7f4;
+  --c-on-dark-soft: rgba(247, 247, 244, .7);
+  --c-on-dark-line: rgba(255, 255, 255, .1);
+  --c-seal: #b3003f;
+
+  --paper-2: #f2f1ed;
+  --crimson: #b3003f;
+  --vermilion: #f54e00;
+  --gold: #c08532;
+  --gold-soft: rgba(192, 133, 50, .3);
+  --gold-wash: rgba(192, 133, 50, .07);
+  --font-latin: "QKG Latin", "EB Garamond", Georgia, "Times New Roman", serif;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  scrollbar-color: #c9c3b4 var(--c-bg);
+}
+
+/* 纸面颗粒 */
+html[data-theme="renaissance"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: .035;
+  mix-blend-mode: multiply;
+  background-image: var(--grain);
+}
+html[data-theme="renaissance"] ::selection { background: var(--crimson); color: #fff; }
+
+/* 拉丁斜体旁注 */
+html[data-theme="renaissance"] .lockup .ext,
+html[data-theme="renaissance"] .def dt span,
+html[data-theme="renaissance"] .thesis figcaption span,
+html[data-theme="renaissance"] .footer-links a[lang="la"] {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ===== 顶栏 ===== */
+html[data-theme="renaissance"] .lockup .mark { font-weight: 700; }
+html[data-theme="renaissance"] .lockup .ext { margin-left: 1px; font-size: 1.14em; color: var(--crimson); }
+html[data-theme="renaissance"] .lockup .tag { font-weight: 600; letter-spacing: .22em; color: var(--gold); }
+html[data-theme="renaissance"] .nav-links a:hover { color: var(--crimson); }
+
+html[data-theme="renaissance"] .style-switch {
+  padding: 3px;
+  border-color: var(--c-line-strong);
+  border-radius: 999px;
+  background: var(--c-surface-50);
+}
+html[data-theme="renaissance"] .style-switch button { min-height: 28px; padding: 0 13px; border-radius: 999px; font-size: 12px; }
+html[data-theme="renaissance"] .style-switch button:hover { color: var(--crimson); }
+html[data-theme="renaissance"] .style-switch button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-bg); }
+
+/* ===== 按钮 ===== */
+html[data-theme="renaissance"] .btn { border-radius: 999px; padding-inline: 28px; }
+html[data-theme="renaissance"] .btn:hover { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+html[data-theme="renaissance"] .btn.ghost { border-color: var(--c-line-strong); color: var(--c-ink); }
+html[data-theme="renaissance"] .btn.ghost:hover { background: var(--c-surface); border-color: var(--c-line-strong); color: var(--c-ink); }
+html[data-theme="renaissance"] .text-button { text-decoration-color: var(--gold-soft); }
+html[data-theme="renaissance"] .text-button:hover { color: var(--crimson); text-decoration-color: currentColor; }
+
+/* ===== 首屏 ===== */
+html[data-theme="renaissance"] .hero-wm { display: none; }
+html[data-theme="renaissance"] .hero h1 { color: var(--c-ink); }
+html[data-theme="renaissance"] .hero h1 em { color: var(--crimson); }
+html[data-theme="renaissance"] .hero h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 34px;
+  background: var(--gold);
+}
+html[data-theme="renaissance"] .lead { margin-top: 30px; }
+
+html[data-theme="renaissance"] .hero-figure { position: relative; isolation: isolate; }
+html[data-theme="renaissance"] .hero-figure .sketch { display: none; }
+html[data-theme="renaissance"] .hero-figure .sanguine {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+/* 素描背后一张圆规作图：像笔记本里的比例草稿 */
+html[data-theme="renaissance"] .plate {
+  position: absolute;
+  z-index: -1;
+  top: -3%;
+  left: -18%;
+  width: 136%;
+  max-width: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: .6;
+  opacity: .55;
+}
+html[data-theme="renaissance"] .plate .ticks { stroke-width: 6; stroke-dasharray: .5 9.53; opacity: .7; }
+html[data-theme="renaissance"] .plate .ticks-fine { stroke-width: 2.4; stroke-dasharray: .35 2.4; opacity: .6; }
+html[data-theme="renaissance"] .plate .guide { stroke-dasharray: 4 4; opacity: .55; }
+html[data-theme="renaissance"] .hero-figure figcaption { position: relative; background: var(--c-bg); }
+
+/* ===== 章节标题 ===== */
+html[data-theme="renaissance"] .rn-kicker {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font: 600 11px/1 var(--font-sans);
+  letter-spacing: .22em;
+  color: var(--gold);
+}
+html[data-theme="renaissance"] .rn-kicker.hero-kicker {
+  display: inline-flex;
+  width: fit-content;
+  gap: 10px;
+  margin-bottom: 34px;
+  padding: 7px 15px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  font: 600 10.5px/1 var(--font-sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+html[data-theme="renaissance"] .rn-kicker.hero-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); }
+html[data-theme="renaissance"] .rn-kicker i {
+  display: inline-flex;
+  align-items: center;
+  font: italic 400 17px/1 var(--font-latin);
+  letter-spacing: .02em;
+}
+html[data-theme="renaissance"] .rn-kicker i::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  margin-inline: 12px;
+  background: var(--gold-soft);
+}
+html[data-theme="renaissance"] .section-q em { color: var(--crimson); }
+html[data-theme="renaissance"] .section-lead { color: var(--c-muted); }
+
+/* ===== 三环：圆规刻度 + 斜线排印的交集（取自宣传片） ===== */
+html[data-theme="renaissance"] .venn circle { stroke: var(--c-ink); stroke-width: 1.1; }
+html[data-theme="renaissance"] .venn .scale { color: var(--c-ink); }
+html[data-theme="renaissance"] .venn .construction { fill: none; stroke: var(--c-muted); stroke-width: .3; opacity: .4; }
+html[data-theme="renaissance"] .venn .construction path { stroke-dasharray: 4 3; }
+html[data-theme="renaissance"] #venn-hatch path { stroke: var(--crimson); stroke-width: 1.8; }
+html[data-theme="renaissance"] .venn .core { fill: url(#venn-hatch); stroke: var(--crimson); stroke-width: .9; }
+html[data-theme="renaissance"] .venn text { fill: var(--c-ink); paint-order: stroke; stroke: var(--c-bg); stroke-width: 6px; stroke-linejoin: round; }
+
+html[data-theme="renaissance"] .defs { counter-reset: def; }
+html[data-theme="renaissance"] .def {
+  counter-increment: def;
+  grid-template-columns: 2.4rem 8.5rem minmax(0, 1fr);
+  column-gap: 24px;
+}
+html[data-theme="renaissance"] .def::before,
+html[data-theme="renaissance"] .row::before {
+  content: counter(def, lower-roman);
+  content: counter(def, lower-roman) / "";
+  font: italic 400 22px/1.3 var(--font-latin);
+  color: var(--gold);
+}
+html[data-theme="renaissance"] .def dt span { margin-top: 6px; font-size: 16px; letter-spacing: .01em; text-transform: none; }
+
+html[data-theme="renaissance"] .fleuron {
+  width: 132px;
+  margin: 0 auto 30px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+}
+html[data-theme="renaissance"] .fleuron g { stroke-width: 13; }
+html[data-theme="renaissance"] .thesis blockquote { color: var(--c-ink); }
+html[data-theme="renaissance"] .thesis figcaption span { margin-left: .5em; font-size: 16px; letter-spacing: .01em; }
+
+/* ===== 六人：墨底反色 ===== */
+html[data-theme="renaissance"] .band { position: relative; isolation: isolate; }
+html[data-theme="renaissance"] .band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .09;
+  background-image: var(--grain);
+}
+html[data-theme="renaissance"] .band ::selection { background: var(--gold); color: var(--c-ink); }
+html[data-theme="renaissance"] .voices-head .section-q { color: var(--c-on-dark); }
+html[data-theme="renaissance"] .voices-head .section-q em { color: var(--gold); }
+html[data-theme="renaissance"] .voice-group h3 { font-weight: 600; letter-spacing: .28em; color: var(--gold); }
+html[data-theme="renaissance"] .voice-group b { color: var(--c-on-dark); }
+html[data-theme="renaissance"] .voice-group q { font-family: var(--font-serif); color: rgba(247, 247, 244, .9); }
+
+/* ===== 四礁：罗马数字编号的行 ===== */
+html[data-theme="renaissance"] .rows { counter-reset: def; }
+html[data-theme="renaissance"] .row {
+  counter-increment: def;
+  grid-template-columns: 2.4rem minmax(0, .72fr) minmax(0, 1.28fr);
+  column-gap: 28px;
+}
+html[data-theme="renaissance"] .row dd { padding-left: 20px; }
+
+/* ===== 五问 ===== */
+html[data-theme="renaissance"] .field label { color: var(--c-ink); }
+html[data-theme="renaissance"] .one-line #idea { border-bottom-width: 1.5px; }
+html[data-theme="renaissance"] .one-line #idea:focus { border-color: var(--crimson); box-shadow: 0 1.5px 0 var(--crimson); }
+html[data-theme="renaissance"] #progress { color: var(--gold); letter-spacing: .14em; }
+html[data-theme="renaissance"] .choices { border-top-color: var(--c-line-strong); }
+html[data-theme="renaissance"] .choices label { transition: background .25s; }
+html[data-theme="renaissance"] .choices input { accent-color: var(--crimson); }
+html[data-theme="renaissance"] .choices span { font: italic 500 18px var(--font-latin); color: var(--crimson); }
+html[data-theme="renaissance"] #steps textarea,
+html[data-theme="renaissance"] .prompt-output,
+html[data-theme="renaissance"] .code-strip { border-radius: 14px; }
+html[data-theme="renaissance"] #steps textarea:focus { box-shadow: none; }
+html[data-theme="renaissance"] .prompt-output, html[data-theme="renaissance"] .code-strip { background: var(--paper-2); border-color: var(--c-line); }
+html[data-theme="renaissance"] .privacy a { text-decoration-color: var(--gold-soft); }
+
+html[data-theme="renaissance"] #question-list small { font-size: 12px; letter-spacing: .1em; color: var(--gold); }
+
+/* 报告样例：一页「呼召校准书」——书签丝带、双线栏头、朱红「示例」印 */
+html[data-theme="renaissance"] .example {
+  position: relative;
+  padding: clamp(26px, 3.4vw, 46px);
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: #fffefb;
+  box-shadow: 0 18px 50px -32px rgba(38, 30, 8, .45);
+}
+html[data-theme="renaissance"] .example::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 34px;
+  width: 13px;
+  height: 58px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 40%, rgba(255, 255, 255, .12) 60%, rgba(0, 0, 0, .1)), var(--crimson);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+html[data-theme="renaissance"] .example h3 {
+  padding: 0 44px 18px 0;
+  border-bottom: 3px double var(--c-line-strong);
+  letter-spacing: .03em;
+}
+html[data-theme="renaissance"] .example h3 small {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 4px 5px 3px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font: 700 12.5px/1 var(--font-serif);
+  letter-spacing: .24em;
+  color: var(--crimson);
+  vertical-align: 5px;
+  transform: rotate(-4deg);
+}
+html[data-theme="renaissance"] .example > p:first-of-type strong { color: var(--crimson); }
+html[data-theme="renaissance"] .example h4 { border-top-color: var(--c-line); }
+html[data-theme="renaissance"] .contract li::marker { color: var(--gold); }
+
+/* ===== 安装 ===== */
+html[data-theme="renaissance"] .install-box summary::marker { color: var(--gold); }
+
+/* ===== 落款：合上的书——书布封面、烫金三环与金句 ===== */
+html[data-theme="renaissance"] .colophon-inner {
+  position: relative;
+  width: calc(100% - 2 * var(--pad-x));
+  max-width: calc(var(--container) - 2 * var(--pad-x));
+  margin: 104px auto 72px;
+  padding: 104px clamp(28px, 6vw, 96px) 100px;
+  border-radius: 6px;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(30, 2, 10, .38)),
+    url("./assets/cloth.webp") center / cover,
+    #6d0f27;
+  box-shadow: 0 34px 70px -44px rgba(48, 8, 14, .75), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: #f3d08a;
+}
+html[data-theme="renaissance"] .gilt-frame {
+  position: absolute;
+  inset: 18px;
+  border: 1.5px solid rgba(225, 170, 88, .55);
+  pointer-events: none;
+}
+html[data-theme="renaissance"] .gilt-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(244, 183, 86, .32); }
+html[data-theme="renaissance"] .gilt-frame i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #e8bb6b;
+  transform: rotate(45deg);
+}
+html[data-theme="renaissance"] .gilt-frame i:nth-child(1) { top: -5px; left: -5px; }
+html[data-theme="renaissance"] .gilt-frame i:nth-child(2) { top: -5px; right: -5px; }
+html[data-theme="renaissance"] .gilt-frame i:nth-child(3) { bottom: -5px; right: -5px; }
+html[data-theme="renaissance"] .gilt-frame i:nth-child(4) { bottom: -5px; left: -5px; }
+html[data-theme="renaissance"] .foil-seal {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 40px;
+  filter: drop-shadow(0 -1px .6px rgba(40, 2, 8, .9)) drop-shadow(0 1.5px .4px rgba(255, 214, 150, .18));
+}
+html[data-theme="renaissance"] .colophon-quote {
+  text-wrap: balance;
+  color: transparent;
+  background-image: linear-gradient(112deg, #ffe7ac 0%, #d7a258 22%, #fff2bf 38%, #edc77d 52%, #ffe9ad 64%, #cb8d3f 84%, #ffda94 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 -1px .6px rgba(40, 2, 8, .85)) drop-shadow(0 1.4px .4px rgba(255, 214, 150, .16));
+}
+html[data-theme="renaissance"] .foil-rule {
+  width: 190px;
+  margin: 34px auto 0;
+  fill: none;
+  stroke: #e2b467;
+  stroke-width: 2;
+}
+html[data-theme="renaissance"] .foil-rule .gem { fill: #f3d08a; stroke: none; }
+html[data-theme="renaissance"] .colophon-by {
+  margin-top: 24px;
+  color: rgba(246, 218, 158, .92);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 2px rgba(24, 2, 6, .45);
+}
+html[data-theme="renaissance"] .colophon-note {
+  color: rgba(252, 242, 226, .92);
+  text-shadow: 0 1px 2px rgba(24, 2, 6, .45);
+}
+
+html[data-theme="renaissance"] .footer-mark .dot { background: var(--gold); }
+html[data-theme="renaissance"] .footer-links a:hover { color: var(--crimson); }
+html[data-theme="renaissance"] .footer-links a[lang="la"] { font-size: 14.5px; }
+html[data-theme="renaissance"] .footer-dev a { text-decoration-color: var(--gold-soft); }
+html[data-theme="renaissance"] .footer-dev a:hover { color: var(--crimson); }
+
+/* ===== 一处动效：三环走到一起时，刻度像圆规一样转回原位 ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-theme="renaissance"] .venn .scale {
+      transform-origin: 0 0;
+      animation: venn-dial linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+    html[data-theme="renaissance"] .venn .ring-b .scale { animation-name: venn-dial-r; }
+  }
+}
+@keyframes venn-dial { from { transform: rotate(-38deg); opacity: 0; } 40% { opacity: 1; } }
+@keyframes venn-dial-r { from { transform: rotate(42deg); opacity: 0; } 40% { opacity: 1; } }
+
+/* ===== 响应式 ===== */
+@media (max-width: 959px) {
+  html[data-theme="renaissance"] .plate { left: -18%; width: 136%; }
+  html[data-theme="renaissance"] .colophon-inner { margin-block: 80px 56px; padding-block: 84px 80px; }
+}
+
+@media (max-width: 759px) {
+  html[data-theme="renaissance"] .style-switch button { padding: 0 10px; }
+  html[data-theme="renaissance"] .def { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 12px; }
+  html[data-theme="renaissance"] .def::before { grid-row: span 2; }
+  html[data-theme="renaissance"] .def dt span { display: inline; margin: 0 0 0 10px; }
+  html[data-theme="renaissance"] .row { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 12px; }
+  html[data-theme="renaissance"] .row::before { grid-row: span 2; }
+  html[data-theme="renaissance"] .row dd { padding-left: 0; }
+  html[data-theme="renaissance"] .example::before { right: 22px; height: 60px; }
+  html[data-theme="renaissance"] .colophon-inner { width: calc(100% - 32px); padding: 72px 26px 68px; }
+  html[data-theme="renaissance"] .colophon-quote { font-size: clamp(19px, 5.1vw, 28px); }
+  html[data-theme="renaissance"] .gilt-frame { inset: 12px; }
+  html[data-theme="renaissance"] .foil-seal { width: 76px; height: 76px; margin-bottom: 32px; }
+}
