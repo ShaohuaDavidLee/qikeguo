@@ -115,12 +115,7 @@ html[data-theme="renaissance"] .hero-figure .sanguine {
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 78%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 78%, transparent);
-  mask-composite: intersect;
+  mix-blend-mode: multiply;
 }
 /* 素描背后一张圆规作图：像笔记本里的比例草稿 */
 html[data-theme="renaissance"] .plate {
@@ -405,7 +400,9 @@ html[data-theme="renaissance"] .footer-author:hover b { color: var(--crimson); }
 
 /* ===== 响应式 ===== */
 @media (max-width: 959px) {
-  html[data-theme="renaissance"] .plate { left: -18%; width: 136%; }
+  html[data-theme="renaissance"] .hero-figure { justify-self: center; width: min(72%, 260px); }
+  html[data-theme="renaissance"] .hero-figure figcaption { text-align: center; }
+  html[data-theme="renaissance"] .plate { top: -2%; left: -16%; width: 132%; }
   html[data-theme="renaissance"] .colophon-inner { margin-block: 80px 56px; padding-block: 84px 80px; }
 }
 

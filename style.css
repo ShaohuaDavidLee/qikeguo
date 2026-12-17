@@ -617,7 +617,7 @@ summary {
 @media (max-width: 959px) {
   :root { --section-pad: 80px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-block: 64px 72px; }
-  .hero-figure { justify-self: start; width: min(100%, 260px); }
+  .hero-figure { justify-self: center; width: min(76%, 260px); }
   .hero-wm { top: 2%; font-size: clamp(160px, 44vw, 320px); }
   .section-head { grid-template-columns: 1fr; margin-bottom: 44px; }
   .circles { grid-template-columns: 1fr; gap: 48px; }
