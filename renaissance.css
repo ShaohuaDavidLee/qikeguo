@@ -65,8 +65,7 @@ html[data-theme="renaissance"] ::selection { background: var(--crimson); color: 
 /* 拉丁斜体旁注 */
 html[data-theme="renaissance"] .lockup .ext,
 html[data-theme="renaissance"] .def dt span,
-html[data-theme="renaissance"] .thesis figcaption span,
-html[data-theme="renaissance"] .footer-links a[lang="la"] {
+html[data-theme="renaissance"] .thesis figcaption span {
   font-family: var(--font-latin);
   font-style: italic;
   font-weight: 400;
@@ -373,10 +372,8 @@ html[data-theme="renaissance"] .colophon-note {
 }
 
 html[data-theme="renaissance"] .footer-mark .dot { background: var(--gold); }
-html[data-theme="renaissance"] .footer-links a:hover { color: var(--crimson); }
-html[data-theme="renaissance"] .footer-links a[lang="la"] { font-size: 14.5px; }
-html[data-theme="renaissance"] .footer-dev a { text-decoration-color: var(--gold-soft); }
-html[data-theme="renaissance"] .footer-dev a:hover { color: var(--crimson); }
+html[data-theme="renaissance"] .footer-links a:hover,
+html[data-theme="renaissance"] .footer-author:hover b { color: var(--crimson); }
 
 /* ===== 一处动效：三环走到一起时，刻度像圆规一样转回原位 ===== */
 @media (prefers-reduced-motion: no-preference) {
@@ -400,7 +397,7 @@ html[data-theme="renaissance"] .footer-dev a:hover { color: var(--crimson); }
 }
 
 @media (max-width: 759px) {
-  html[data-theme="renaissance"] .style-switch button { padding: 0 10px; }
+  html[data-theme="renaissance"] .style-switch button { padding: 0 9px; font-size: 11.5px; }
   html[data-theme="renaissance"] .def { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 12px; }
   html[data-theme="renaissance"] .def::before { grid-row: span 2; }
   html[data-theme="renaissance"] .def dt span { display: inline; margin: 0 0 0 10px; }

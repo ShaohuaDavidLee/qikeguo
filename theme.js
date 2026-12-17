@@ -1,5 +1,5 @@
-/* 两套风格的切换：黑白（默认）/ 文艺复兴。
-   选择记在 localStorage；地址栏 ?style=renaissance 可直接分享文艺复兴版。 */
+/* 两套风格的切换：文艺复兴版（默认）/ 草诀歌版。
+   选择记在 localStorage；地址栏 ?style=sketch 可直接打开草诀歌版。 */
 (() => {
   'use strict';
 
@@ -27,7 +27,7 @@
   function remember(style) {
     try { localStorage.setItem(KEY, style); } catch (e) { /* 隐私模式下不记也无妨 */ }
     const url = new URL(location.href);
-    if (style === 'renaissance') url.searchParams.set('style', style);
+    if (style === 'sketch') url.searchParams.set('style', style);
     else url.searchParams.delete('style');
     history.replaceState(history.state, '', url);
   }

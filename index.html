@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="renaissance">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5e5e5">
+  <meta name="theme-color" content="#f7f7f4">
   <meta name="description" content="祁克果 Skill · 禀赋与呼召校准。在开新坑之前，以禀赋、邻舍、委身三环五问校准一个方向，再用三十日小事忠心验证。">
   <title>祁克果 Skill · 清心，是志于一事</title>
   <link rel="preload" href="./fonts/qkg-display-900.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    /* 两套风格：默认「黑白」；?style=renaissance 或上次的选择会切到「文艺复兴」。首帧前写好，避免闪烁。 */
+    /* 两套风格：默认「文艺复兴版」；?style=sketch 或上次的选择会切到「草诀歌版」。首帧前写好，避免闪烁。 */
     try {
       var s = new URLSearchParams(location.search).get('style') || localStorage.getItem('qkg-style');
-      if (s === 'renaissance') document.documentElement.dataset.theme = s;
+      if (s === 'sketch') delete document.documentElement.dataset.theme;
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="./style.css">
@@ -35,8 +35,8 @@
         <a href="https://www.caojuege.com/">草诀歌 AI Labs</a>
       </nav>
       <div class="style-switch" role="group" aria-label="页面风格">
-        <button type="button" data-style="sketch" aria-pressed="true">黑白</button>
-        <button type="button" data-style="renaissance" aria-pressed="false">文艺复兴</button>
+        <button type="button" data-style="renaissance" aria-pressed="true">文艺复兴版</button>
+        <button type="button" data-style="sketch" aria-pressed="false">草诀歌版</button>
       </div>
     </div>
   </header>
@@ -320,17 +320,9 @@
       <div class="footer-links">
         <a href="https://simaqian.caojuege.com/">司马迁.skill</a>
         <a href="https://b.caojuege.com/">包青天.skill</a>
-        <a href="https://justinwelsh.me/guides/ambition-audit">Ambition Audit 出处</a>
-        <a href="https://press.princeton.edu/books/paperback/9780691140773/upbuilding-discourses-in-various-spirits" lang="la">Puritas cordis est unum velle</a>
+        <a class="footer-author" href="https://www.caojuege.com/davidli"><span>开发者：</span><b>韶华David</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
         <a href="https://github.com/ShaohuaDavidLee/qikeguo">GitHub</a>
       </div>
-    </div>
-
-    <div class="container footer-dev">
-      <span>开发者</span>
-      <a href="https://www.caojuege.com/davidli">韶华 David
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
-      </a>
     </div>
   </footer>
 </body>

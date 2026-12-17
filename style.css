@@ -543,38 +543,19 @@ summary {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px 32px;
-  padding-block: 26px;
+  padding-block: 26px 40px;
   background: linear-gradient(var(--c-line), var(--c-line)) top / calc(100% - 2 * var(--pad-x)) 1px no-repeat;
   font-size: 13px;
   color: var(--c-muted);
 }
-.footer-dev {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-block: 18px 40px;
-  background: linear-gradient(var(--c-line), var(--c-line)) top / calc(100% - 2 * var(--pad-x)) 1px no-repeat;
-  font-size: 13px;
-  color: var(--c-muted);
-}
-.footer-dev a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--c-ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--c-line-strong);
-  text-underline-offset: .3em;
-  transition: text-decoration-color .25s;
-}
-.footer-dev a:hover { text-decoration-color: var(--c-ink); }
-.footer-dev svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .footer-mark { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--font-display); color: var(--c-ink); }
 .footer-mark .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c-ink); }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; }
 .footer-links a { transition: color .25s; }
 .footer-links a:hover { color: var(--c-ink); }
+.footer-author { display: inline-flex; align-items: center; gap: 2px; }
+.footer-author b { color: var(--c-ink); font-weight: 500; transition: color .25s; }
+.footer-author svg { width: 13px; height: 13px; margin-left: 2px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 /* ===== 一处动效：三环走到一起，相交处落墨 ===== */
 @media (prefers-reduced-motion: no-preference) {
@@ -621,8 +602,8 @@ summary {
 
 @media (max-width: 759px) {
   .nav-links a:not(.keep) { display: none; }
-  .nav-inner { gap: 18px; }
-  .style-switch button { padding: 0 9px; }
+  .nav-inner { gap: 12px; }
+  .style-switch button { padding: 0 8px; font-size: 12px; }
   .lockup .tag { display: none; }
   .def { grid-template-columns: 1fr; gap: 10px; padding-block: 24px; }
   .def dt span { display: inline; margin: 0 0 0 12px; }
@@ -641,6 +622,6 @@ summary {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn svg, .text-button, .nav-links a, .footer-links a, .footer-dev a, textarea, .style-switch button { transition: none; }
+  .btn, .btn svg, .text-button, .nav-links a, .footer-links a, .footer-author b, textarea, .style-switch button { transition: none; }
   .btn:hover svg, .hero-actions .btn:hover svg { transform: none; }
 }
