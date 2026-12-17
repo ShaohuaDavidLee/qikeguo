@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="祁克果 Skill · 禀赋与呼召校准。在开新坑之前，以禀赋、邻舍、委身三环五问校准一个方向，再用三十日小事忠心验证。">
+  <meta name="description" content="祁克果（克尔凯郭尔）Skill · 禀赋与呼召校准。在开新坑之前，以禀赋、邻舍、委身三环五问校准一个方向，再用三十日小事忠心验证。">
   <title>祁克果 Skill · 清心，是志于一事</title>
   <link rel="preload" href="./fonts/qkg-display-900.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -72,7 +72,7 @@
             alt="索伦·祁克果的铅笔素描肖像，约 1840 年，衣领以下只勾了轮廓，是一幅未完成稿。">
           <img class="rn sanguine" src="./assets/kierkegaard-sanguine.webp" width="564" height="796" loading="lazy"
             alt="索伦·祁克果的素描肖像，约 1840 年，以红粉笔色调呈现，衣领以下只勾了轮廓，是一幅未完成稿。">
-          <figcaption>索伦·祁克果，约 1840 年。堂兄 N. C. 祁克果绘，未完成稿，丹麦皇家图书馆藏。</figcaption>
+          <figcaption>索伦·祁克果（克尔凯郭尔），19 世纪丹麦哲学家。</figcaption>
         </figure>
       </div>
     </section>
@@ -277,19 +277,18 @@
     <!-- 安装 -->
     <section id="install" class="section" aria-labelledby="install-title">
       <div class="container install">
-        <h2 id="install-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>V</i>安装</span>在 Claude Code / Codex / Antigravity 中使用</h2>
-        <p class="section-lead">把仓库克隆到你的技能目录。本地 Agent 会先读工作区里已有的项目记录与复盘，再逐题提问。已经答过的，不必重写。</p>
-        <details class="install-box">
-          <summary>查看安装命令</summary>
-          <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
-          <div class="actions">
-            <button class="btn small" type="button" id="copy-install">复制安装命令</button>
-            <a class="btn ghost small" href="https://github.com/ShaohuaDavidLee/qikeguo" target="_blank" rel="noopener">查看 GitHub 仓库
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
-            </a>
-            <span id="install-status" class="status" role="status"></span>
+        <h2 id="install-title" class="section-q"><span class="rn rn-kicker" aria-hidden="true"><i>V</i>安装</span>在任意本地 Agent 中使用</h2>
+        <p class="section-lead">兼容 Claude Code、Codex、Antigravity、WorkBuddy、Hermes 等所有支持 Agent Skills 的本地智能体。把仓库克隆到你的技能目录，Agent 会先读工作区里已有的项目记录与复盘，再逐题提问。已经答过的，不必重写。</p>
+        <div class="install-box">
+          <div class="code-box">
+            <pre class="code-strip" id="install-cmd">git clone https://github.com/ShaohuaDavidLee/qikeguo.git ~/.agents/skills/qikeguo</pre>
+            <button class="copy-chip" type="button" id="copy-install">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="8.5" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1.5"/></svg>
+              <span>复制</span>
+            </button>
           </div>
-        </details>
+          <p id="install-status" class="status" role="status"></p>
+        </div>
       </div>
     </section>
   </main>

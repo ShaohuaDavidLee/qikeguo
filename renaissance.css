@@ -255,9 +255,10 @@ html[data-theme="renaissance"] .choices input { accent-color: var(--crimson); }
 html[data-theme="renaissance"] .choices span { font: italic 500 18px var(--font-latin); color: var(--crimson); }
 html[data-theme="renaissance"] #steps textarea,
 html[data-theme="renaissance"] .prompt-output,
-html[data-theme="renaissance"] .code-strip { border-radius: 14px; }
+html[data-theme="renaissance"] .code-box { border-radius: 16px; }
 html[data-theme="renaissance"] #steps textarea:focus { box-shadow: none; }
-html[data-theme="renaissance"] .prompt-output, html[data-theme="renaissance"] .code-strip { background: var(--paper-2); border-color: var(--c-line); }
+html[data-theme="renaissance"] .prompt-output,
+html[data-theme="renaissance"] .code-box { background: var(--paper-2); border-color: var(--c-line); }
 html[data-theme="renaissance"] .privacy a { text-decoration-color: var(--gold-soft); }
 
 html[data-theme="renaissance"] #question-list small { font-size: 12px; letter-spacing: .1em; color: var(--gold); }
@@ -303,7 +304,19 @@ html[data-theme="renaissance"] .example h4 { border-top-color: var(--c-line); }
 html[data-theme="renaissance"] .contract li::marker { color: var(--gold); }
 
 /* ===== 安装 ===== */
-html[data-theme="renaissance"] .install-box summary::marker { color: var(--gold); }
+html[data-theme="renaissance"] .copy-chip {
+  border-color: var(--c-line-strong);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  padding: 0 14px;
+}
+html[data-theme="renaissance"] .copy-chip:hover {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-bg);
+}
+html[data-theme="renaissance"] #install-status { color: var(--crimson); }
 
 /* ===== 落款：合上的书——书布封面、烫金三环与金句 ===== */
 html[data-theme="renaissance"] .colophon-inner {
